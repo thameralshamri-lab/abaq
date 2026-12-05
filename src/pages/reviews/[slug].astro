@@ -1,0 +1,94 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import DisclosureNote from "../../components/DisclosureNote.astro";
+import BuyButton from "../../components/BuyButton.astro";
+import Faq from "../../components/Faq.astro";
+import { formatDate, breadcrumbLd, faqLd, articleLd } from "../../lib/format";
+
+export async function getStaticPaths() {
+  const reviews = await getCollection("reviews");
+  return reviews.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const path = `/reviews/${entry.id}/`;
+
+const jsonLd = [
+  articleLd({ title: d.title, description: d.description, path, published: d.published, updated: d.updated }),
+  breadcrumbLd([
+    { name: "الرئيسية", path: "/" },
+    { name: "المراجعات", path: "/reviews/" },
+    { name: d.product, path },
+  ]),
+  faqLd(d.faq),
+].filter(Boolean) as object[];
+---
+
+<Base title={d.title} description={d.description} type="article" jsonLd={jsonLd}>
+  <article class="container narrow">
+    <nav class="breadcrumbs" aria-label="مسار التصفح">
+      <a href="/">الرئيسية</a> ‹ <a href="/reviews/">المراجعات</a> ‹ <span>{d.product}</span>
+    </nav>
+
+    <span class="tag">{d.category}</span>
+    <h1>{d.title}</h1>
+    <p class="meta">
+      نُشرت في <time datetime={d.published.toISOString()}>{formatDate(d.published)}</time>
+      {d.updated && (
+        <>
+          {" · "}آخر تحديث <time datetime={d.updated.toISOString()}>{formatDate(d.updated)}</time>
+        </>
+      )}
+      {" · "}
+      <span class:list={["basis", d.basis]}>{d.basis === "research" ? "مراجعة بحثية" : "تجربة شخصية"}</span>
+    </p>
+
+    <DisclosureNote basis={d.basis} />
+
+    <section class="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title" style="margin-block-start:0">الخلاصة السريعة</h2>
+      <p class="verdict">{d.verdict}</p>
+      <div class="fit">
+        <div>
+          <h3>يناسبك إذا</h3>
+          <ul>{d.bestFor.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        <div>
+          <h3>قد لا يناسبك إذا</h3>
+          <ul>{d.notFor.map((x) => <li>{x}</li>)}</ul>
+        </div>
+      </div>
+      <div class="buy">
+        <BuyButton linkKey={d.linkKey} product={d.product} />
+        <p class="buy-note">السعر يتغيّر بين المتاجر وفي العروض، فتحقق منه وقت الشراء.</p>
+      </div>
+    </section>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <h2>الإيجابيات والسلبيات</h2>
+    <div class="pros-cons">
+      <div class="pros">
+        <h3>الإيجابيات</h3>
+        <ul>{d.pros.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="cons">
+        <h3>السلبيات</h3>
+        <ul>{d.cons.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </div>
+
+    <Faq items={d.faq} />
+
+    <section class="summary">
+      <h2 style="margin-block-start:0">قررت؟</h2>
+      <p>{d.verdict}</p>
+      <BuyButton linkKey={d.linkKey} product={d.product} />
+    </section>
+  </article>
+</Base>

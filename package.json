@@ -1,0 +1,20 @@
+{
+  "name": "abaq",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "node scripts/check-links.mjs"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.0",
+    "astro": "^7.4.14"
+  },
+  "type": "module",
+  "private": true
+}

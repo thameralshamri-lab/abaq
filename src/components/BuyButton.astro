@@ -1,0 +1,40 @@
+---
+import links from "../data/affiliate-links.json";
+
+interface Props {
+  linkKey: string;
+  product: string;
+}
+
+const { linkKey, product } = Astro.props;
+const entry = (links as Record<string, { store: string; url: string }>)[linkKey];
+const ready = Boolean(entry?.url && /^https?:\/\//.test(entry.url));
+
+if (!ready) {
+  console.warn(`[عبق] لا يوجد رابط أفلييت للمفتاح "${linkKey}" (${product}). أضفه في src/data/affiliate-links.json`);
+}
+
+const label = entry?.store ? `تحقق من السعر في ${entry.store}` : "تحقق من السعر والتوفّر";
+---
+
+{
+  ready ? (
+    <a class="btn" href={entry!.url} rel="sponsored nofollow noopener" target="_blank">
+      {label}
+      <span class="sr-only"> (رابط أفلييت، يفتح في نافذة جديدة)</span>
+    </a>
+  ) : (
+    <span class="btn" aria-disabled="true">رابط الشراء قريباً</span>
+  )
+}
+
+<style>
+  .sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

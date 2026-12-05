@@ -1,0 +1,31 @@
+---
+import { site } from "../site.config";
+
+const nav = [
+  { href: "/reviews/", label: "المراجعات" },
+  { href: "/compare/", label: "المقارنات" },
+  { href: "/methodology/", label: "كيف نقيّم" },
+  { href: "/about/", label: "من نحن" },
+];
+const path = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="/" aria-label={`${site.name}: الصفحة الرئيسية`}>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c-8 13-18 21-18 34a18 18 0 0 0 36 0C50 27 40 19 32 6z" fill="#c9a24a" /></svg>
+      {site.name}
+    </a>
+    <nav class="site-nav" aria-label="القائمة الرئيسية">
+      {nav.map((item) => (
+        <a href={item.href} aria-current={path.startsWith(item.href) ? "page" : undefined}>{item.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>
+<div class="disclosure-bar">
+  <div class="container">
+    {site.name} موقع مستقل. قد نحصل على عمولة عند الشراء عبر بعض روابطنا دون أي تكلفة إضافية عليك.
+    {" "}<a href="/disclosure/">اقرأ الإفصاح</a>
+  </div>
+</div>

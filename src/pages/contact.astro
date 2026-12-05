@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../site.config";
+---
+
+<Base title="تواصل معنا" description={`طرق التواصل مع فريق ${site.name}.`}>
+  <article class="container narrow prose">
+    <h1>تواصل معنا</h1>
+    <p>يسعدنا أن نسمع منك، سواء كان لديك:</p>
+    <ul>
+      <li>سؤال عن منتج أو مراجعة</li>
+      <li>اقتراح منتج تريد أن نراجعه</li>
+      <li>تصحيح لمعلومة غير دقيقة</li>
+      <li>طلب يتعلق ببياناتك الشخصية</li>
+    </ul>
+    <p>
+      راسلنا على: <a href={`mailto:${site.email}`}><strong>{site.email}</strong></a>
+    </p>
+    <h2>تنبيه</h2>
+    <p>
+      لسنا متجراً، ولا نبيع المنتجات مباشرة. أسئلة الطلبات والتوصيل والإرجاع توجَّه إلى المتجر الذي اشتريت منه.
+    </p>
+  </article>
+</Base>

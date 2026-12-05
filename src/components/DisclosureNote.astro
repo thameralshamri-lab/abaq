@@ -1,0 +1,25 @@
+---
+interface Props {
+  basis: "research" | "personal";
+}
+const { basis } = Astro.props;
+---
+
+<aside class="disclosure-box" aria-label="إفصاح">
+  <p>
+    <strong>إفصاح:</strong> تحتوي هذه الصفحة على روابط أفلييت. إن اشتريت عبرها قد نحصل على عمولة دون أي تكلفة إضافية
+    عليك. <a href="/disclosure/">التفاصيل</a>
+  </p>
+  {
+    basis === "research" ? (
+      <p>
+        <strong>طبيعة المراجعة:</strong> مراجعة بحثية مبنية على المكونات والمعلومات المعلنة من الشركة المصنّعة ومعرفتنا
+        بفئة المنتج، ولم نجرّب المنتج بأنفسنا بعد. <a href="/methodology/">كيف نقيّم</a>
+      </p>
+    ) : (
+      <p>
+        <strong>طبيعة المراجعة:</strong> جرّبنا هذا المنتج بأنفسنا واشتريناه على حسابنا. <a href="/methodology/">كيف نقيّم</a>
+      </p>
+    )
+  }
+</aside>

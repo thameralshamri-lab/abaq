@@ -1,0 +1,96 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import DisclosureNote from "../../components/DisclosureNote.astro";
+import BuyButton from "../../components/BuyButton.astro";
+import Faq from "../../components/Faq.astro";
+import { formatDate, breadcrumbLd, faqLd, articleLd } from "../../lib/format";
+
+export async function getStaticPaths() {
+  const items = await getCollection("comparisons");
+  return items.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const [a, b] = d.products;
+const { Content } = await render(entry);
+const path = `/compare/${entry.id}/`;
+
+const jsonLd = [
+  articleLd({ title: d.title, description: d.description, path, published: d.published, updated: d.updated }),
+  breadcrumbLd([
+    { name: "الرئيسية", path: "/" },
+    { name: "المقارنات", path: "/compare/" },
+    { name: `${a.name} ضد ${b.name}`, path },
+  ]),
+  faqLd(d.faq),
+].filter(Boolean) as object[];
+---
+
+<Base title={d.title} description={d.description} type="article" jsonLd={jsonLd}>
+  <article class="container narrow">
+    <nav class="breadcrumbs" aria-label="مسار التصفح">
+      <a href="/">الرئيسية</a> ‹ <a href="/compare/">المقارنات</a> ‹ <span>{a.name} ضد {b.name}</span>
+    </nav>
+
+    <span class="tag">{d.category}</span>
+    <h1>{d.title}</h1>
+    <p class="meta">
+      نُشرت في <time datetime={d.published.toISOString()}>{formatDate(d.published)}</time>
+      {d.updated && (
+        <>
+          {" · "}آخر تحديث <time datetime={d.updated.toISOString()}>{formatDate(d.updated)}</time>
+        </>
+      )}
+      {" · "}
+      <span class:list={["basis", d.basis]}>{d.basis === "research" ? "مقارنة بحثية" : "تجربة شخصية"}</span>
+    </p>
+
+    <DisclosureNote basis={d.basis} />
+
+    <h2>المقارنة باختصار</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">المعيار</th>
+            <th scope="col">{a.name}</th>
+            <th scope="col">{b.name}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {d.table.map((row) => (
+            <tr>
+              <th scope="row">{row.criterion}</th>
+              <td>{row.a}</td>
+              <td>{row.b}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <h2>الحكم: أيهما تختار؟</h2>
+    <div class="choose">
+      <div>
+        <h3>اختر {a.name} إذا</h3>
+        <p>{d.chooseA}</p>
+        <BuyButton linkKey={a.linkKey} product={a.name} />
+        {a.review && <p class="buy-note"><a href={`/reviews/${a.review}/`}>اقرأ المراجعة الكاملة</a></p>}
+      </div>
+      <div>
+        <h3>اختر {b.name} إذا</h3>
+        <p>{d.chooseB}</p>
+        <BuyButton linkKey={b.linkKey} product={b.name} />
+        {b.review && <p class="buy-note"><a href={`/reviews/${b.review}/`}>اقرأ المراجعة الكاملة</a></p>}
+      </div>
+    </div>
+
+    <Faq items={d.faq} />
+  </article>
+</Base>

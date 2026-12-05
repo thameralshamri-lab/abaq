@@ -1,0 +1,95 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Card from "../components/Card.astro";
+import { site } from "../site.config";
+
+const reviews = (await getCollection("reviews")).sort((a, b) => +b.data.published - +a.data.published);
+const comparisons = (await getCollection("comparisons")).sort((a, b) => +b.data.published - +a.data.published);
+
+const categories = [
+  { name: "عطور رجالية", hint: "خشبية، منعشة، عودية" },
+  { name: "عطور نسائية", hint: "زهرية، مسكية، حلوة" },
+  { name: "عناية بالبشرة", hint: "غسول، سيروم، مرطب، واقي شمس" },
+  { name: "مكياج", hint: "قريباً" },
+].map((c) => ({ ...c, count: reviews.filter((r) => r.data.category === c.name).length }));
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: site.name,
+    url: site.url,
+    inLanguage: "ar",
+    description: site.description,
+  },
+];
+---
+
+<Base title={site.name} jsonLd={jsonLd}>
+  <div class="container">
+    <section class="hero">
+      <h1>{site.name}: {site.tagline}</h1>
+      <p>
+        قبل أن تدفع في عطر أو كريم، اعرف لمن يناسب ولمن لا يناسب. نكتب مراجعات ومقارنات عربية بلغة واضحة، ونذكر
+        السلبيات كما نذكر الإيجابيات.
+      </p>
+      <div class="actions">
+        <a class="btn" href="/reviews/">تصفّح المراجعات</a>
+        <a class="btn btn-ghost" href="/compare/">المقارنات</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="cats">
+      <h2 id="cats">الأقسام</h2>
+      <div class="cat-grid">
+        {
+          categories.map((c) =>
+            c.count > 0 ? (
+              <a class="cat" href={`/reviews/#${c.name.replace(/\s+/g, "-")}`}>
+                {c.name}
+                <span>{c.hint}</span>
+              </a>
+            ) : (
+              <div class="cat" style="opacity:.6">
+                {c.name}
+                <span>قريباً</span>
+              </div>
+            ),
+          )
+        }
+      </div>
+    </section>
+
+    <section aria-labelledby="latest">
+      <div class="section-head">
+        <h2 id="latest">أحدث المراجعات</h2>
+        <a href="/reviews/">كل المراجعات</a>
+      </div>
+      <div class="grid">
+        {reviews.slice(0, 6).map((r) => <Card href={`/reviews/${r.id}/`} title={r.data.product} text={r.data.verdict} tag={r.data.category} />)}
+      </div>
+    </section>
+
+    <section aria-labelledby="vs">
+      <div class="section-head">
+        <h2 id="vs">مقارنات</h2>
+        <a href="/compare/">كل المقارنات</a>
+      </div>
+      <div class="grid">
+        {comparisons.slice(0, 4).map((c) => <Card href={`/compare/${c.id}/`} title={c.data.title} text={c.data.description} tag={c.data.category} />)}
+      </div>
+    </section>
+
+    <section aria-labelledby="why" class="narrow">
+      <h2 id="why">لماذا تثق في {site.name}؟</h2>
+      <ul>
+        <li><strong>نذكر السلبيات دائماً.</strong> لا يوجد منتج يناسب الجميع، وكل مراجعة فيها قسم «قد لا يناسبك إذا».</li>
+        <li><strong>نوضّح مصدر رأينا.</strong> نكتب على كل مراجعة إن كانت تجربة شخصية أو مراجعة بحثية.</li>
+        <li><strong>نفصح عن العمولة.</strong> بعض روابطنا روابط أفلييت، ولا نقبل مقابلاً لتحسين تقييم.</li>
+        <li><strong>نكتب للسوق السعودي.</strong> نراعي الحرارة والرطوبة والمناسبات والذوق المحلي.</li>
+      </ul>
+      <p><a href="/methodology/">اقرأ منهجية المراجعة كاملة</a></p>
+    </section>
+  </div>
+</Base>
