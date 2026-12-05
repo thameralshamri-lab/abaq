@@ -9,6 +9,7 @@ products:
     review: "dior-sauvage-edt"
   - name: "بلو دي شانيل EDP"
     linkKey: "bleu-de-chanel-edp"
+    review: "bleu-de-chanel-edp"
 table:
   - criterion: "الطابع العام"
     a: "منعش حار، نظيف وجريء"

@@ -237,3 +237,9 @@ tbody th { background: #faf6ef; font-weight: 700; inline-size: 26%; }
 .site-footer .fine { border-block-start: 1px solid #3d2a33; margin-block-start: 2rem; padding-block-start: 1rem; }
 
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* الجوال: إبقاء القائمة العلوية في سطر واحد */
+@media (max-width: 520px) {
+  .site-header .container { padding-block: 0.7rem; row-gap: 0.4rem; }
+  .site-nav { gap: 0.9rem; font-size: 0.92rem; }
+}

@@ -1,0 +1,80 @@
+---
+import Base from "../layouts/Base.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { categories, products } from "../data/products";
+import { site } from "../site.config";
+import { breadcrumbLd } from "../lib/format";
+
+const groups = categories
+  .map((c) => ({ ...c, items: products.filter((p) => p.category === c.name) }))
+  .filter((g) => g.items.length > 0);
+
+const jsonLd = [
+  breadcrumbLd([
+    { name: "الرئيسية", path: "/" },
+    { name: "المنتجات", path: "/products/" },
+  ]),
+];
+---
+
+<Base
+  title="المنتجات المختارة"
+  description={`منتجات عطور وتجميل وعناية بالبشرة اختارها ${site.name}، مع جملة توضّح لمن يناسب كل منتج ورابط للمراجعة الكاملة إن وُجدت.`}
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <h1>المنتجات المختارة</h1>
+    <p class="narrow">
+      منتجات معروفة ومطلوبة في السوق السعودي، مع جملة قصيرة توضّح لمن يناسب كل منها. المنتجات التي عليها
+      «اقرأ المراجعة» كتبنا لها مراجعة كاملة بالإيجابيات والسلبيات.
+    </p>
+
+    <aside class="disclosure-box narrow" aria-label="إفصاح">
+      <p>
+        <strong>إفصاح:</strong> أزرار الشراء روابط أفلييت، فإن اشتريت عبرها قد نحصل على عمولة دون أي تكلفة إضافية
+        عليك. وجود المنتج هنا لا يعني أننا جرّبناه. <a href="/disclosure/">التفاصيل</a>
+      </p>
+    </aside>
+
+    <nav class="jump" aria-label="الأقسام">
+      {groups.map((g) => <a href={`#${g.slug}`}>{g.name}</a>)}
+    </nav>
+
+    {
+      groups.map((g) => (
+        <section id={g.slug}>
+          <h2>{g.name}</h2>
+          <div class="grid">
+            {g.items.map((p) => (
+              <ProductCard product={p} />
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block: 1.5rem 0.5rem;
+  }
+  .jump a {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.3rem 1rem;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .jump a:hover {
+    border-color: var(--gold);
+  }
+  section {
+    scroll-margin-top: 1rem;
+  }
+</style>
