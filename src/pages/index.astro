@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import Card from "../components/Card.astro";
+import LavenderSprig from "../components/LavenderSprig.astro";
 import { site } from "../site.config";
 import { categories as cats, products } from "../data/products";
 
@@ -25,7 +26,11 @@ const jsonLd = [
 <Base title={site.name} jsonLd={jsonLd}>
   <div class="container">
     <section class="hero">
-      <h1>{site.name}<span class="sr-only">: {site.tagline}</span></h1>
+      <div class="hero-inner">
+        <LavenderSprig buds="#c7b6ea" />
+        <h1>{site.name}<span class="sr-only">: {site.tagline}</span></h1>
+        <LavenderSprig class="flip" buds="#c7b6ea" />
+      </div>
     </section>
 
     <section aria-labelledby="cats">

@@ -11,7 +11,7 @@ const entry = (links as Record<string, { store: string; url: string }>)[linkKey]
 const ready = Boolean(entry?.url && /^https?:\/\//.test(entry.url));
 
 if (!ready) {
-  console.warn(`[عبق] لا يوجد رابط أفلييت للمفتاح "${linkKey}" (${product}). أضفه في src/data/affiliate-links.json`);
+  console.warn(`[لافندر] لا يوجد رابط أفلييت للمفتاح "${linkKey}" (${product}). أضفه في src/data/affiliate-links.json`);
 }
 
 const label = entry?.store ? `تحقق من السعر في ${entry.store}` : "تحقق من السعر والتوفّر";
