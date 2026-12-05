@@ -1,0 +1,63 @@
+---
+import BuyButton from "./BuyButton.astro";
+import type { Product } from "../data/products";
+
+interface Props {
+  product: Product;
+}
+const { product: p } = Astro.props;
+---
+
+<article class="product">
+  <span class="brand">{p.brand}</span>
+  <h3>{p.name}</h3>
+  <p>{p.note}</p>
+  <div class="actions">
+    <BuyButton linkKey={p.key} product={p.name} />
+    {p.review && <a class="review-link" href={`/reviews/${p.review}/`}>اقرأ المراجعة</a>}
+  </div>
+</article>
+
+<style>
+  .product {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .brand {
+    font-size: 0.8rem;
+    color: var(--gold);
+    font-weight: 700;
+    direction: ltr;
+    text-align: end;
+  }
+  h3 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+  p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    flex: 1;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-block-start: 0.6rem;
+  }
+  .actions :global(.btn) {
+    padding: 0.45rem 1.1rem;
+    font-size: 0.9rem;
+  }
+  .review-link {
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+</style>

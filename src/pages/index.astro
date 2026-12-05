@@ -3,16 +3,12 @@ import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import Card from "../components/Card.astro";
 import { site } from "../site.config";
+import { categories as cats, products } from "../data/products";
 
 const reviews = (await getCollection("reviews")).sort((a, b) => +b.data.published - +a.data.published);
 const comparisons = (await getCollection("comparisons")).sort((a, b) => +b.data.published - +a.data.published);
 
-const categories = [
-  { name: "عطور رجالية", hint: "خشبية، منعشة، عودية" },
-  { name: "عطور نسائية", hint: "زهرية، مسكية، حلوة" },
-  { name: "عناية بالبشرة", hint: "غسول، سيروم، مرطب، واقي شمس" },
-  { name: "مكياج", hint: "قريباً" },
-].map((c) => ({ ...c, count: reviews.filter((r) => r.data.category === c.name).length }));
+const categories = cats.map((c) => ({ ...c, count: products.filter((p) => p.category === c.name).length }));
 
 const jsonLd = [
   {
@@ -35,7 +31,8 @@ const jsonLd = [
         السلبيات كما نذكر الإيجابيات.
       </p>
       <div class="actions">
-        <a class="btn" href="/reviews/">تصفّح المراجعات</a>
+        <a class="btn" href="/products/">تصفّح المنتجات</a>
+        <a class="btn btn-ghost" href="/reviews/">المراجعات</a>
         <a class="btn btn-ghost" href="/compare/">المقارنات</a>
       </div>
     </section>
@@ -46,7 +43,7 @@ const jsonLd = [
         {
           categories.map((c) =>
             c.count > 0 ? (
-              <a class="cat" href={`/reviews/#${c.name.replace(/\s+/g, "-")}`}>
+              <a class="cat" href={`/products/#${c.slug}`}>
                 {c.name}
                 <span>{c.hint}</span>
               </a>

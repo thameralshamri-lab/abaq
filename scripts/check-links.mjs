@@ -9,6 +9,9 @@ for (const dir of ["src/content/reviews", "src/content/comparisons"]) {
   }
 }
 
+// مفاتيح الكتالوج في src/data/products.ts
+for (const m of readFileSync("src/data/products.ts", "utf8").matchAll(/key:\s*"([\w-]+)"/g)) used.add(m[1]);
+
 let problems = 0;
 for (const key of used) {
   if (!links[key]) { console.log(`✗ مفتاح غير موجود في الملف: ${key}`); problems++; }
