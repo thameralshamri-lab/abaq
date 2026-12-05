@@ -1,0 +1,11 @@
+{
+  // إعداد النشر على Cloudflare Workers (ملفات ثابتة فقط، بدون كود خادم)
+  // يجب أن يطابق "name" اسم الـ Worker في لوحة Cloudflare
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "abaq",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
