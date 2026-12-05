@@ -57,8 +57,13 @@ npm run check    # فحص روابط الأفلييت الناقصة
 
 انسخ ملفاً من `src/content/comparisons/`. يجب أن يحتوي على منتجين بالضبط في `products`، ويمكن ربط كل منتج بمراجعته عبر `review`.
 
-## النشر
+## النشر (Cloudflare Workers)
 
-ارفع المشروع إلى GitHub، ثم اربطه بـ Cloudflare Pages أو Netlify:
-- أمر البناء: `npm run build`
-- مجلد النشر: `dist`
+المشروع مربوط بـ Cloudflare عبر الملف `wrangler.jsonc`. إعدادات البناء في لوحة Cloudflare:
+
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+
+كل تعديل يُدمج في فرع `main` يُنشر تلقائياً.
+
+**مهم:** قيمة `name` في `wrangler.jsonc` يجب أن تطابق اسم الـ Worker في لوحة Cloudflare، وإلا يفشل النشر.

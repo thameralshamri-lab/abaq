@@ -16,5 +16,8 @@
     "astro": "^7.4.14"
   },
   "type": "module",
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "wrangler": "^4.171.0"
+  }
 }
