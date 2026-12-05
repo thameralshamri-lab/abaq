@@ -1,5 +1,6 @@
 ---
 import { site } from "../site.config";
+import LavenderSprig from "./LavenderSprig.astro";
 
 const nav = [
   { href: "/products/", label: "المنتجات" },
@@ -14,7 +15,7 @@ const path = Astro.url.pathname;
 <header class="site-header">
   <div class="container">
     <a class="logo" href="/" aria-label={`${site.name}: الصفحة الرئيسية`}>
-      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c-8 13-18 21-18 34a18 18 0 0 0 36 0C50 27 40 19 32 6z" fill="#c9a24a" /></svg>
+      <LavenderSprig buds="#c7b6ea" />
       {site.name}
     </a>
     <nav class="site-nav" aria-label="القائمة الرئيسية">
