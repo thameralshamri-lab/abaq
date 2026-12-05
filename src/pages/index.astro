@@ -25,16 +25,7 @@ const jsonLd = [
 <Base title={site.name} jsonLd={jsonLd}>
   <div class="container">
     <section class="hero">
-      <h1>{site.name}: {site.tagline}</h1>
-      <p>
-        قبل أن تدفع في عطر أو كريم، اعرف لمن يناسب ولمن لا يناسب. نكتب مراجعات ومقارنات عربية بلغة واضحة، ونذكر
-        السلبيات كما نذكر الإيجابيات.
-      </p>
-      <div class="actions">
-        <a class="btn" href="/products/">تصفّح المنتجات</a>
-        <a class="btn btn-ghost" href="/reviews/">المراجعات</a>
-        <a class="btn btn-ghost" href="/compare/">المقارنات</a>
-      </div>
+      <h1>{site.name}<span class="sr-only">: {site.tagline}</span></h1>
     </section>
 
     <section aria-labelledby="cats">
