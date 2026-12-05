@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://abaq.example/sitemap-index.xml
+Sitemap: https://abaq.thamer-alshamri.workers.dev/sitemap-index.xml
