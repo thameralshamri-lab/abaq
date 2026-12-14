@@ -33,6 +33,13 @@ export const products: Product[] = [
     review: "dior-sauvage-edt",
   },
   {
+    key: "dior-sauvage-elixir",
+    name: "ديور سوفاج إلكسير ١٠٠ مل",
+    brand: "Dior",
+    category: "عطور رجالية",
+    note: "أقوى وأدفأ إصدارات سوفاج، حار بالتوابل واللافندر، للمساء والشتاء.",
+  },
+  {
     key: "bleu-de-chanel-edp",
     name: "بلو دي شانيل أو دو بارفان",
     brand: "Chanel",
