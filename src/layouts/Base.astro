@@ -49,6 +49,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
   </head>
   <body>
     <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+    {site.underConstruction && <div class="construction-bar" role="status">تحت الإنشاء</div>}
     <Header />
     <main id="main">
       <slot />

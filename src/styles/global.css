@@ -269,3 +269,14 @@ tbody th { background: #f5f2f1; font-weight: 700; inline-size: 26%; }
 }
 .badge-pick { background: var(--deep); color: #ff8a9b; }
 .badge-best { background: var(--accent-soft); color: var(--accent-ink); border: 1px solid var(--accent); }
+
+/* شريط «تحت الإنشاء» */
+.construction-bar {
+  background: var(--accent);
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding-block: 0.35rem;
+  letter-spacing: 0.02em;
+}
