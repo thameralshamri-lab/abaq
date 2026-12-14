@@ -1,0 +1,6 @@
+---
+// يعرض بريد التواصل إن وُجد في الإعدادات، وإلا يعرض نصاً بديلاً.
+import { site } from "../site.config";
+---
+
+{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <span>سيُضاف بريد التواصل قريباً</span>}

@@ -2,6 +2,8 @@
 // key: نفس المفتاح في src/data/affiliate-links.json
 // review: اسم ملف المراجعة (بدون .md) إن كانت لها مراجعة كاملة
 // note: جملة قصيرة تقول لمن تناسب السلعة. لا تكتب أسعاراً ولا ادعاءات علاجية.
+// pick: true لتظهر عليها شارة «اختيار النخبة» وفي قسم الاختيارات في الرئيسية
+// bestseller: true فقط إن كانت فعلاً في قائمة الأكثر مبيعاً في المتجر وقت إضافتها
 
 export const categories = [
   { slug: "men", name: "عطور رجالية", hint: "منعشة، خشبية، حلوة" },
@@ -9,6 +11,7 @@ export const categories = [
   { slug: "unisex", name: "عطور للجنسين", hint: "شرقية وعطور للجميع" },
   { slug: "skincare", name: "عناية بالبشرة", hint: "غسول، سيروم، مرطب، واقي شمس" },
   { slug: "makeup", name: "مكياج", hint: "ماسكارا، كونسيلر، شفاه، بودرة" },
+  { slug: "electronics", name: "إلكترونيات", hint: "سماعات، شواحن، أجهزة ذكية" },
 ] as const;
 
 export type CategoryName = (typeof categories)[number]["name"];
@@ -20,6 +23,8 @@ export interface Product {
   category: CategoryName;
   note: string;
   review?: string;
+  pick?: boolean;
+  bestseller?: boolean;
 }
 
 export const products: Product[] = [
@@ -31,6 +36,7 @@ export const products: Product[] = [
     category: "عطور رجالية",
     note: "منعش حار بفوحان قوي، للاستخدام اليومي والطلعات.",
     review: "dior-sauvage-edt",
+    pick: true,
   },
   {
     key: "dior-sauvage-elixir",
@@ -46,6 +52,7 @@ export const products: Product[] = [
     category: "عطور رجالية",
     note: "خشبي أنيق وهادئ، مناسب للدوام والمناسبات الرسمية.",
     review: "bleu-de-chanel-edp",
+    pick: true,
   },
   {
     key: "armani-acqua-di-gio-edt",
@@ -84,6 +91,7 @@ export const products: Product[] = [
     category: "عطور نسائية",
     note: "لافندر وزهر البرتقال مع فانيليا دافئة، جريء وأنيق.",
     review: "ysl-libre-edp",
+    pick: true,
   },
   {
     key: "chanel-coco-mademoiselle-edp",
@@ -122,6 +130,7 @@ export const products: Product[] = [
     category: "عطور للجنسين",
     note: "شرقي حلو بالقرفة والتمر والفانيليا، بسعر اقتصادي.",
     review: "lattafa-khamrah",
+    pick: true,
   },
 
   // عناية بالبشرة
@@ -132,6 +141,7 @@ export const products: Product[] = [
     category: "عناية بالبشرة",
     note: "غسول لطيف للبشرة العادية إلى الجافة والحساسة.",
     review: "cerave-hydrating-cleanser",
+    pick: true,
   },
   {
     key: "cerave-foaming-cleanser",
@@ -147,6 +157,7 @@ export const products: Product[] = [
     category: "عناية بالبشرة",
     note: "سيروم اقتصادي للبشرة الدهنية والمختلطة.",
     review: "the-ordinary-niacinamide",
+    pick: true,
   },
   {
     key: "lrp-anthelios-uvmune-400",
@@ -155,6 +166,7 @@ export const products: Product[] = [
     category: "عناية بالبشرة",
     note: "واقي شمس خفيف القوام بحماية عالية، ضروري في الجو السعودي.",
     review: "lrp-anthelios-uvmune-400",
+    pick: true,
   },
   {
     key: "cerave-moisturizing-cream",
@@ -186,6 +198,7 @@ export const products: Product[] = [
     category: "مكياج",
     note: "ماسكارا للتطويل بسعر مناسب، ولها نسخة مقاومة للماء.",
     review: "maybelline-sky-high",
+    pick: true,
   },
   {
     key: "nars-radiant-creamy-concealer",

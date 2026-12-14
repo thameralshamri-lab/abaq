@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { site } from "../site.config";
+import ContactEmail from "../components/ContactEmail.astro";
 import { formatDate } from "../lib/format";
 ---
 
@@ -49,6 +50,6 @@ import { formatDate } from "../lib/format";
     </p>
 
     <h2>أسئلة؟</h2>
-    <p>راسلنا على <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    <p>راسلنا على <ContactEmail />.</p>
   </article>
 </Base>

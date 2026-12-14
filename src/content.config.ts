@@ -11,7 +11,7 @@ const reviews = defineCollection({
     description: z.string(),
     product: z.string(),
     brand: z.string(),
-    category: z.enum(["عطور رجالية", "عطور نسائية", "عطور للجنسين", "عناية بالبشرة", "مكياج"]),
+    category: z.enum(["عطور رجالية", "عطور نسائية", "عطور للجنسين", "عناية بالبشرة", "مكياج", "إلكترونيات"]),
     // المفتاح المقابل في src/data/affiliate-links.json
     linkKey: z.string(),
     // research = مبنية على البحث، personal = جرّبناه بأنفسنا

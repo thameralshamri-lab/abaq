@@ -6,7 +6,12 @@ import { site } from "../site.config";
 import { breadcrumbLd } from "../lib/format";
 
 const groups = categories
-  .map((c) => ({ ...c, items: products.filter((p) => p.category === c.name) }))
+  .map((c) => ({
+    ...c,
+    items: products
+      .filter((p) => p.category === c.name)
+      .sort((a, b) => Number(!!b.bestseller) - Number(!!a.bestseller) || Number(!!b.pick) - Number(!!a.pick)),
+  }))
   .filter((g) => g.items.length > 0);
 
 const jsonLd = [
@@ -25,8 +30,9 @@ const jsonLd = [
   <div class="container">
     <h1>المنتجات المختارة</h1>
     <p class="narrow">
-      منتجات معروفة ومطلوبة في السوق السعودي، مع جملة قصيرة توضّح لمن يناسب كل منها. المنتجات التي عليها
-      «اقرأ المراجعة» كتبنا لها مراجعة كاملة بالإيجابيات والسلبيات.
+      اخترنا لك منتجات معروفة ومطلوبة في السوق السعودي، مع جملة قصيرة توضّح لمن يناسب كل منها، حتى لا تضيع وقتك في
+      البحث بين المتاجر. شارة «اختيار النخبة» تعني أننا كتبنا للمنتج مراجعة كاملة بالإيجابيات والسلبيات، وشارة
+      «الأكثر مبيعاً» تعني أنه كان ضمن قائمة الأكثر مبيعاً في المتجر وقت إضافته.
     </p>
 
     <aside class="disclosure-box narrow" aria-label="إفصاح">

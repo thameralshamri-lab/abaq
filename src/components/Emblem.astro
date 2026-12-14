@@ -1,0 +1,16 @@
+---
+// شعار النخبة: نجمة ذهبية (SVG أصلي).
+interface Props {
+  class?: string;
+  color?: string;
+}
+const { class: cls, color = "#d4af37" } = Astro.props;
+---
+
+<svg class={cls} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <path
+    d="M32 4l7.6 17.4L58 23.6 44.2 36.2 48 55 32 45.6 16 55l3.8-18.8L6 23.6l18.4-2.2z"
+    fill={color}
+  />
+  <path d="M32 18l3.8 8.7 9.2 1.1-6.9 6.3 1.9 9.4L32 38.8l-8 4.7 1.9-9.4-6.9-6.3 9.2-1.1z" fill="#13254a" opacity="0.18" />
+</svg>
