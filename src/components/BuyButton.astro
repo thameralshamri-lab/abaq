@@ -1,25 +1,27 @@
 ---
-import links from "../data/affiliate-links.json";
+// زر الشراء. يقبل منتجاً مباشرة، أو مفتاح منتج (linkKey) من المراجعات والمقارنات.
+import { findProduct, type Product } from "../data/products";
 
 interface Props {
-  linkKey: string;
-  product: string;
+  product?: Product;
+  linkKey?: string;
+  label?: string;
 }
 
-const { linkKey, product } = Astro.props;
-const entry = (links as Record<string, { store: string; url: string }>)[linkKey];
-const ready = Boolean(entry?.url && /^https?:\/\//.test(entry.url));
+const { product, linkKey, label: name } = Astro.props;
+const p = product ?? (linkKey ? findProduct(linkKey) : undefined);
+const ready = Boolean(p?.url && /^https?:\/\//.test(p.url));
 
 if (!ready) {
-  console.warn(`[النخبة] لا يوجد رابط أفلييت للمفتاح "${linkKey}" (${product}). أضفه في src/data/affiliate-links.json`);
+  console.warn(`[النخبة] لا يوجد رابط شراء لـ «${p?.name ?? name ?? linkKey}». أضفه في جدول Google (عمود «رابط الشراء»).`);
 }
 
-const label = entry?.store ? `تحقق من السعر في ${entry.store}` : "تحقق من السعر والتوفّر";
+const label = p?.store ? `تحقق من السعر في ${p.store}` : "تحقق من السعر والتوفّر";
 ---
 
 {
   ready ? (
-    <a class="btn" href={entry!.url} rel="sponsored nofollow noopener" target="_blank">
+    <a class="btn" href={p!.url} rel="sponsored nofollow noopener" target="_blank">
       {label}
       <span class="sr-only"> (رابط أفلييت، يفتح في نافذة جديدة)</span>
     </a>
@@ -27,14 +29,3 @@ const label = entry?.store ? `تحقق من السعر في ${entry.store}` : "�
     <span class="btn" aria-disabled="true">رابط الشراء قريباً</span>
   )
 }
-
-<style>
-  .sr-only {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-</style>

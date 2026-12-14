@@ -80,13 +80,13 @@ const jsonLd = [
       <div>
         <h3>اختر {a.name} إذا</h3>
         <p>{d.chooseA}</p>
-        <BuyButton linkKey={a.linkKey} product={a.name} />
+        <BuyButton linkKey={a.linkKey} label={a.name} />
         {a.review && <p class="buy-note"><a href={`/reviews/${a.review}/`}>اقرأ المراجعة الكاملة</a></p>}
       </div>
       <div>
         <h3>اختر {b.name} إذا</h3>
         <p>{d.chooseB}</p>
-        <BuyButton linkKey={b.linkKey} product={b.name} />
+        <BuyButton linkKey={b.linkKey} label={b.name} />
         {b.review && <p class="buy-note"><a href={`/reviews/${b.review}/`}>اقرأ المراجعة الكاملة</a></p>}
       </div>
     </div>

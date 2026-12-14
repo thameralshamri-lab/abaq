@@ -16,12 +16,12 @@ const { product: p } = Astro.props;
         {p.pick && <span class="badge badge-pick">اختيار النخبة</span>}
       </div>
     )}
-    <span class="brand">{p.brand}</span>
+    {p.brand && <span class="brand">{p.brand}</span>}
   </div>
   <h3>{p.name}</h3>
   <p>{p.note}</p>
   <div class="actions">
-    <BuyButton linkKey={p.key} product={p.name} />
+    <BuyButton product={p} />
     {p.review && <a class="review-link" href={`/reviews/${p.review}/`}>اقرأ المراجعة</a>}
   </div>
 </article>
