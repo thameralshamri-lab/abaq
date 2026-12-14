@@ -1,0 +1,38 @@
+# مزامنة المنتجات من جدول Google كل ١٥ دقيقة تقريباً.
+# إن تغيّر الجدول تُحفظ نسخة في src/data/products.csv فيُنشر الموقع تلقائياً على Cloudflare.
+# للتحديث فوراً: Actions ← Sync products ← Run workflow.
+name: Sync products
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-products
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch sheet
+        run: node scripts/sync-products.mjs
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- src/data/products.csv; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "products-sync[bot]"
+          git config user.email "products-sync@users.noreply.github.com"
+          git add src/data/products.csv
+          git commit -m "Update products from Google Sheet"
+          git push
