@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { site } from "../site.config";
+import ContactEmail from "../components/ContactEmail.astro";
 import { formatDate } from "../lib/format";
 ---
 
@@ -17,7 +18,7 @@ import { formatDate } from "../lib/format";
     <h2>١. الجهة المسؤولة عن البيانات</h2>
     <p>
       الجهة المسؤولة عن معالجة البيانات في هذا الموقع هي: {site.owner}.<br />
-      للتواصل في كل ما يتعلق بالخصوصية: <a href={`mailto:${site.email}`}>{site.email}</a>
+      للتواصل في كل ما يتعلق بالخصوصية: <ContactEmail />
     </p>
 
     <h2>٢. باختصار</h2>
@@ -78,7 +79,7 @@ import { formatDate } from "../lib/format";
       <li><strong>الرجوع عن الموافقة:</strong> إن كانت المعالجة مبنية على موافقتك، يمكنك سحبها في أي وقت.</li>
     </ul>
     <p>
-      لممارسة أي من هذه الحقوق راسلنا على <a href={`mailto:${site.email}`}>{site.email}</a>، وسنرد خلال المدة التي
+      لممارسة أي من هذه الحقوق راسلنا على <ContactEmail />، وسنرد خلال المدة التي
       يحددها النظام. ويحق لك تقديم شكوى إلى الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا) بصفتها الجهة المختصة.
     </p>
 

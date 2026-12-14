@@ -9,7 +9,15 @@ const { product: p } = Astro.props;
 ---
 
 <article class="product">
-  <span class="brand">{p.brand}</span>
+  <div class="top">
+    {(p.pick || p.bestseller) && (
+      <div class="badges">
+        {p.bestseller && <span class="badge badge-best">الأكثر مبيعاً</span>}
+        {p.pick && <span class="badge badge-pick">اختيار النخبة</span>}
+      </div>
+    )}
+    <span class="brand">{p.brand}</span>
+  </div>
   <h3>{p.name}</h3>
   <p>{p.note}</p>
   <div class="actions">
@@ -28,9 +36,22 @@ const { product: p } = Astro.props;
     flex-direction: column;
     gap: 0.35rem;
   }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .badges {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
   .brand {
+    margin-inline-start: auto;
     font-size: 0.8rem;
-    color: var(--accent);
+    color: var(--accent-ink);
     font-weight: 700;
     direction: ltr;
     text-align: end;
