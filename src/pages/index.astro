@@ -3,7 +3,6 @@ import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import Card from "../components/Card.astro";
 import ProductCard from "../components/ProductCard.astro";
-import Emblem from "../components/Emblem.astro";
 import { site } from "../site.config";
 import { categories as cats, products } from "../data/products";
 
@@ -30,9 +29,7 @@ const jsonLd = [
   <div class="container">
     <section class="hero">
       <div class="hero-inner">
-        <Emblem />
         <h1>{site.name}<span class="sr-only">: {site.tagline}</span></h1>
-        <Emblem />
       </div>
       <p class="hero-tagline">{site.tagline}</p>
     </section>

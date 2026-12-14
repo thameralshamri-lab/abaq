@@ -1,8 +1,8 @@
 // عامل الخدمة لتطبيق النخبة: يجعل الموقع قابلاً للتثبيت ويعرض الصفحات المحفوظة عند انقطاع الإنترنت.
 // غيّر رقم الإصدار عند تعديل هذا الملف ليُحدَّث عند الزوار.
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = `nokhba-${VERSION}`;
-const PRECACHE = ["/", "/products/", "/offline/", "/manifest.webmanifest", "/icons/icon-192.png", "/favicon.svg"];
+const PRECACHE = ["/", "/products/", "/offline/", "/manifest.webmanifest", "/icons/icon-192.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
@@ -38,7 +38,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   // الملفات الثابتة (الخطوط والأنماط والأيقونات): من المحفوظ أولاً لأنها لا تتغير.
-  if (url.pathname.startsWith("/_astro/") || url.pathname.startsWith("/icons/") || url.pathname === "/favicon.svg") {
+  if (url.pathname.startsWith("/_astro/") || url.pathname.startsWith("/icons/")) {
     event.respondWith(
       caches.match(req).then(
         (hit) =>
