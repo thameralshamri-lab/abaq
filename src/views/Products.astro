@@ -29,19 +29,14 @@ const jsonLd = [
 
 <Base title={T.productsTitle} description={T.productsDescription(siteText(lang).name)} jsonLd={jsonLd}>
   <div class="container">
-    <div class="intro">
-      <div>
-        <h1>{T.productsTitle}</h1>
-        <p>{T.productsIntro}</p>
+    <h1>{T.productsTitle}</h1>
+    <p class="narrow">{T.productsIntro}</p>
 
-        <aside class="disclosure-box" aria-label={T.disclosureLabel}>
-          <p>
-            <strong>{T.disclosureLabel}:</strong> {T.productsDisclosure} <a href={L("/disclosure/")}>{T.details}</a>
-          </p>
-        </aside>
-      </div>
-      <img class="intro-photo" src="/images/lavender-garden.webp" alt="" width="576" height="1024" decoding="async" />
-    </div>
+    <aside class="disclosure-box narrow" aria-label={T.disclosureLabel}>
+      <p>
+        <strong>{T.disclosureLabel}:</strong> {T.productsDisclosure} <a href={L("/disclosure/")}>{T.details}</a>
+      </p>
+    </aside>
 
     <nav class="jump" aria-label={T.sections}>
       {groups.map((g) => <a href={`#${g.slug}`}>{g.label}</a>)}
@@ -63,27 +58,6 @@ const jsonLd = [
 </Base>
 
 <style>
-  .intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(220px, 26vw, 320px);
-    gap: clamp(1.5rem, 4vw, 3.5rem);
-    align-items: center;
-  }
-  .intro-photo {
-    inline-size: 100%;
-    block-size: clamp(300px, 34vw, 430px);
-    object-fit: cover;
-    object-position: 50% 45%;
-  }
-  @media (max-width: 720px) {
-    .intro {
-      grid-template-columns: 1fr;
-    }
-    .intro-photo {
-      order: -1;
-      block-size: 200px;
-    }
-  }
   .jump {
     display: flex;
     flex-wrap: wrap;

@@ -1,6 +1,6 @@
 // عامل الخدمة لموقع عبير الشرق: يجعل الموقع قابلاً للتثبيت ويعرض الصفحات المحفوظة عند انقطاع الإنترنت.
 // غيّر رقم الإصدار عند تعديل هذا الملف ليُحدَّث عند الزوار.
-const VERSION = "v5";
+const VERSION = "v4";
 const CACHE = `aroma-${VERSION}`;
 const PRECACHE = ["/", "/products/", "/offline/", "/manifest.webmanifest", "/icons/icon-192.png"];
 
@@ -38,7 +38,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   // الملفات الثابتة (الخطوط والأنماط والأيقونات): من المحفوظ أولاً لأنها لا تتغير.
-  if (url.pathname.startsWith("/_astro/") || url.pathname.startsWith("/icons/") || url.pathname.startsWith("/fonts/") || url.pathname.startsWith("/images/")) {
+  if (url.pathname.startsWith("/_astro/") || url.pathname.startsWith("/icons/") || url.pathname.startsWith("/fonts/")) {
     event.respondWith(
       caches.match(req).then(
         (hit) =>
