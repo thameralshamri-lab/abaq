@@ -22,7 +22,7 @@ export interface Product {
 }
 
 const parsed = parseProducts(raw);
-for (const w of parsed.warnings) console.warn(`[النخبة] ${w}`);
+for (const w of parsed.warnings) console.warn(`[عبير الشرق] ${w}`);
 if (parsed.missingHeaders.length) throw new Error(`products.csv ينقصه الأعمدة: ${parsed.missingHeaders.join("، ")}`);
 
 export const products = parsed.products as Product[];

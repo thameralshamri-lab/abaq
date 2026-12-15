@@ -1,7 +1,7 @@
-// عامل الخدمة لتطبيق النخبة: يجعل الموقع قابلاً للتثبيت ويعرض الصفحات المحفوظة عند انقطاع الإنترنت.
+// عامل الخدمة لموقع عبير الشرق: يجعل الموقع قابلاً للتثبيت ويعرض الصفحات المحفوظة عند انقطاع الإنترنت.
 // غيّر رقم الإصدار عند تعديل هذا الملف ليُحدَّث عند الزوار.
-const VERSION = "v2";
-const CACHE = `nokhba-${VERSION}`;
+const VERSION = "v3";
+const CACHE = `aroma-${VERSION}`;
 const PRECACHE = ["/", "/products/", "/offline/", "/manifest.webmanifest", "/icons/icon-192.png"];
 
 self.addEventListener("install", (event) => {
