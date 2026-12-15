@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import Card from "../components/Card.astro";
 import ProductCard from "../components/ProductCard.astro";
+import LavenderField from "../components/LavenderField.astro";
 import { site } from "../site.config";
 import { categories as cats, products, categoryText } from "../data/products";
 import { getLang, localize, siteText, t } from "../i18n";
@@ -33,6 +34,7 @@ const jsonLd = [
 <Base title={s.name} jsonLd={jsonLd}>
   <div class="container">
     <section class="hero">
+      <LavenderField />
       <div class="hero-inner">
         <h1>{s.name}<span class="sr-only">: {s.tagline}</span></h1>
       </div>

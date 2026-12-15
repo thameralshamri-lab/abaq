@@ -4,7 +4,6 @@
 export const CATEGORIES = [
   { slug: "men", name: "عطور رجالية", hint: "منعشة، خشبية، حلوة", nameEn: "Men's fragrances", hintEn: "Fresh, woody, sweet" },
   { slug: "women", name: "عطور نسائية", hint: "زهرية، حلوة، أنيقة", nameEn: "Women's fragrances", hintEn: "Floral, sweet, elegant" },
-  { slug: "unisex", name: "عطور للجنسين", hint: "شرقية وعطور للجميع", nameEn: "Unisex fragrances", hintEn: "Oriental and shared scents" },
   { slug: "skincare", name: "عناية بالبشرة", hint: "غسول، سيروم، مرطب، واقي شمس", nameEn: "Skincare", hintEn: "Cleansers, serums, moisturisers, sunscreen" },
   { slug: "makeup", name: "مكياج", hint: "ماسكارا، كونسيلر، شفاه، بودرة", nameEn: "Makeup", hintEn: "Mascara, concealer, lips, powder" },
 ];
