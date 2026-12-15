@@ -257,7 +257,10 @@ tbody th { background: #f5f2f1; font-weight: 700; inline-size: 26%; }
 @media (max-width: 520px) {
   .site-header .container { padding-block: 0.7rem; row-gap: 0.4rem; }
   .site-nav { gap: 0.7rem; font-size: 0.88rem; }
-  .site-nav .lang-switch { padding: 0 0.6rem; }
+  /* الجوال: زر اللغة بجانب الاسم، والقائمة في سطر تحتهما */
+  .site-header .logo { order: 0; }
+  .site-header .lang-switch { order: 1; margin-inline-start: auto; padding: 0 0.6rem; font-size: 0.88rem; }
+  .site-header .site-nav { order: 2; inline-size: 100%; margin-inline-start: 0; }
 }
 
 /* شارات المنتجات */
@@ -283,12 +286,15 @@ tbody th { background: #f5f2f1; font-weight: 700; inline-size: 26%; }
 }
 
 /* زر تبديل اللغة */
-.site-nav .lang-switch {
+.site-nav { margin-inline-start: auto; }
+.lang-switch {
+  color: #eeeeee;
+  text-decoration: none;
   border: 1px solid #444;
   border-radius: 999px;
   padding: 0 0.8rem;
 }
-.site-nav .lang-switch:hover { border-color: var(--accent); text-decoration: none; }
+.lang-switch:hover { color: #fff; border-color: var(--accent); }
 
 /* الإنجليزية: الشعار بخط Amiri بدل الخط الخطّي العربي */
 html[lang="en"] { --font-logo: "Amiri", "Times New Roman", serif; }

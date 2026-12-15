@@ -26,10 +26,10 @@ const switchHref = single ? (lang === "ar" ? "/en/" : "/") : counterpart(Astro.u
       {nav.map((item) => (
         <a href={item.href} aria-current={path.startsWith(item.href) ? "page" : undefined}>{item.label}</a>
       ))}
-      <a class="lang-switch" href={switchHref} hreflang={lang === "ar" ? "en" : "ar"} lang={lang === "ar" ? "en" : "ar"} aria-label={T.switchLangLabel}>
+    </nav>
+    <a class="lang-switch" href={switchHref} hreflang={lang === "ar" ? "en" : "ar"} lang={lang === "ar" ? "en" : "ar"} aria-label={T.switchLangLabel}>
         {T.switchLang}
       </a>
-    </nav>
   </div>
 </header>
 <div class="disclosure-bar">

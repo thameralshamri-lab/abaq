@@ -16,7 +16,7 @@ const p = product ?? (linkKey ? findProduct(linkKey) : undefined);
 const ready = Boolean(p?.url && /^https?:\/\//.test(p.url));
 
 if (!ready && lang === "ar") {
-  console.warn(`[النخبة] لا يوجد رابط شراء لـ «${p?.name ?? name ?? linkKey}». أضفه في جدول Google (عمود «رابط الشراء»).`);
+  console.warn(`[عبير الشرق] لا يوجد رابط شراء لـ «${p?.name ?? name ?? linkKey}». أضفه في جدول Google (عمود «رابط الشراء»).`);
 }
 
 const label = p?.store ? T.checkPriceAt(storeName(p.store, lang)) : T.checkPrice;

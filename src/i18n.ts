@@ -74,7 +74,7 @@ export const ui = {
     linkSoon: "رابط الشراء قريباً",
     affiliateSr: " (رابط أفلييت، يفتح في نافذة جديدة)",
     bestseller: "الأكثر مبيعاً",
-    pick: "اختيار النخبة",
+    pick: "اختيارنا",
     readReview: "اقرأ المراجعة",
     readFullReview: "اقرأ المراجعة الكاملة",
     // صناديق الإفصاح
@@ -113,7 +113,7 @@ export const ui = {
     allProducts: "كل المنتجات",
     allReviews: "كل المراجعات",
     allComparisons: "كل المقارنات",
-    picks: "اختيارات النخبة",
+    picks: "اختياراتنا",
     latestReviews: "أحدث المراجعات",
     comparisons: "مقارنات",
     whyTrust: (name: string) => `لماذا تثق في ${name}؟`,
@@ -130,7 +130,7 @@ export const ui = {
     productsDescription: (name: string) =>
       `منتجات عطور وتجميل وعناية بالبشرة اختارها ${name}، مع جملة توضّح لمن يناسب كل منتج ورابط للمراجعة الكاملة إن وُجدت.`,
     productsIntro:
-      "اخترنا لك منتجات معروفة ومطلوبة في السوق السعودي، مع جملة قصيرة توضّح لمن يناسب كل منها، حتى لا تضيع وقتك في البحث بين المتاجر. شارة «اختيار النخبة» تعني أننا كتبنا للمنتج مراجعة كاملة بالإيجابيات والسلبيات، وشارة «الأكثر مبيعاً» تعني أنه كان ضمن قائمة الأكثر مبيعاً في المتجر وقت إضافته.",
+      "اخترنا لك منتجات معروفة ومطلوبة في السوق السعودي، مع جملة قصيرة توضّح لمن يناسب كل منها، حتى لا تضيع وقتك في البحث بين المتاجر. شارة «اختيارنا» تعني أننا كتبنا للمنتج مراجعة كاملة بالإيجابيات والسلبيات، وشارة «الأكثر مبيعاً» تعني أنه كان ضمن قائمة الأكثر مبيعاً في المتجر وقت إضافته.",
     productsDisclosure:
       "أزرار الشراء روابط أفلييت، فإن اشتريت عبرها قد نحصل على عمولة دون أي تكلفة إضافية عليك. وجود المنتج هنا لا يعني أننا جرّبناه.",
     sections: "الأقسام",
@@ -177,7 +177,7 @@ export const ui = {
     linkSoon: "Buy link coming soon",
     affiliateSr: " (affiliate link, opens in a new window)",
     bestseller: "Bestseller",
-    pick: "Editor's pick",
+    pick: "Our pick",
     readReview: "Read the review",
     readFullReview: "Read the full review",
     pageDisclosure: "This page contains affiliate links. If you buy through them we may earn a commission, at no extra cost to you.",
@@ -212,7 +212,7 @@ export const ui = {
     allProducts: "All products",
     allReviews: "All reviews",
     allComparisons: "All comparisons",
-    picks: "Editor's picks",
+    picks: "Our picks",
     latestReviews: "Latest reviews",
     comparisons: "Comparisons",
     whyTrust: (name: string) => `Why trust ${name}?`,
@@ -228,7 +228,7 @@ export const ui = {
     productsDescription: (name: string) =>
       `Perfume, beauty and skincare products picked by ${name}, each with a line on who it suits and a link to the full review where there is one.`,
     productsIntro:
-      "Well-known, in-demand products in Saudi Arabia, each with a short line on who it suits, so you don't waste time searching across stores. “Editor's pick” means we wrote a full review with pros and cons; “Bestseller” means it was on the store's bestseller list when we added it.",
+      "Well-known, in-demand products in Saudi Arabia, each with a short line on who it suits, so you don't waste time searching across stores. “Our pick” means we wrote a full review with pros and cons; “Bestseller” means it was on the store's bestseller list when we added it.",
     productsDisclosure:
       "Buy buttons are affiliate links: if you buy through them we may earn a commission at no extra cost to you. A product being listed here does not mean we have tried it.",
     sections: "Sections",
