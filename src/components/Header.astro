@@ -1,31 +1,40 @@
 ---
-import { site } from "../site.config";
+import { getLang, localize, counterpart, siteText, t } from "../i18n";
 
+const lang = getLang(Astro.url);
+const T = t(lang);
+const name = siteText(lang).name;
 const nav = [
-  { href: "/products/", label: "المنتجات" },
-  { href: "/reviews/", label: "المراجعات" },
-  { href: "/compare/", label: "المقارنات" },
-  { href: "/methodology/", label: "كيف نقيّم" },
-  { href: "/about/", label: "من نحن" },
-];
+  { href: "/products/", label: T.products },
+  { href: "/reviews/", label: T.reviews },
+  { href: "/compare/", label: T.compare },
+  { href: "/methodology/", label: T.methodology },
+  { href: "/about/", label: T.about },
+].map((i) => ({ ...i, href: localize(i.href, lang) }));
 const path = Astro.url.pathname;
+// صفحتا 404 و«لا يوجد اتصال» ثنائيتا اللغة وليس لهما نسخة أخرى، فالتبديل يذهب للرئيسية.
+const single = /^\/(en\/)?(404|offline)(\/|\.html)?$/.test(path);
+const switchHref = single ? (lang === "ar" ? "/en/" : "/") : counterpart(Astro.url);
 ---
 
 <header class="site-header">
   <div class="container">
-    <a class="logo" href="/" aria-label={`${site.name}: الصفحة الرئيسية`}>
-      {site.name}
+    <a class="logo" href={localize("/", lang)} aria-label={`${name}: ${T.homeLabel}`}>
+      {name}
     </a>
-    <nav class="site-nav" aria-label="القائمة الرئيسية">
+    <nav class="site-nav" aria-label={T.mainNav}>
       {nav.map((item) => (
         <a href={item.href} aria-current={path.startsWith(item.href) ? "page" : undefined}>{item.label}</a>
       ))}
+      <a class="lang-switch" href={switchHref} hreflang={lang === "ar" ? "en" : "ar"} lang={lang === "ar" ? "en" : "ar"} aria-label={T.switchLangLabel}>
+        {T.switchLang}
+      </a>
     </nav>
   </div>
 </header>
 <div class="disclosure-bar">
   <div class="container">
-    {site.name} موقع مستقل. قد نحصل على عمولة عند الشراء عبر بعض روابطنا دون أي تكلفة إضافية عليك.
-    {" "}<a href="/disclosure/">اقرأ الإفصاح</a>
+    {T.disclosureBar(name)}
+    {" "}<a href={localize("/disclosure/", lang)}>{T.readDisclosure}</a>
   </div>
 </div>

@@ -1,0 +1,32 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Card from "../components/Card.astro";
+import { categoryText } from "../data/products";
+import { getLang, localize, t } from "../i18n";
+
+const lang = getLang(Astro.url);
+const T = t(lang);
+const items = (await getCollection(lang === "en" ? "comparisonsEn" : "comparisons")).sort(
+  (a, b) => +b.data.published - +a.data.published,
+);
+---
+
+<Base title={T.compare} description={T.compareDescription}>
+  <div class="container">
+    <h1>{T.compare}</h1>
+    <p>{T.compareIntro}</p>
+    <div class="grid" style="margin-block-start:1.5rem">
+      {
+        items.map((c) => (
+          <Card
+            href={localize(`/compare/${c.id}/`, lang)}
+            title={c.data.title}
+            text={c.data.description}
+            tag={categoryText(c.data.category, lang).name}
+          />
+        ))
+      }
+    </div>
+  </div>
+</Base>

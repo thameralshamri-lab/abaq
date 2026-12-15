@@ -2,11 +2,11 @@
 // يستخدمه بناء الموقع (src/data/products.ts) وسكربت المزامنة (scripts/sync-products.mjs).
 
 export const CATEGORIES = [
-  { slug: "men", name: "عطور رجالية", hint: "منعشة، خشبية، حلوة" },
-  { slug: "women", name: "عطور نسائية", hint: "زهرية، حلوة، أنيقة" },
-  { slug: "unisex", name: "عطور للجنسين", hint: "شرقية وعطور للجميع" },
-  { slug: "skincare", name: "عناية بالبشرة", hint: "غسول، سيروم، مرطب، واقي شمس" },
-  { slug: "makeup", name: "مكياج", hint: "ماسكارا، كونسيلر، شفاه، بودرة" },
+  { slug: "men", name: "عطور رجالية", hint: "منعشة، خشبية، حلوة", nameEn: "Men's fragrances", hintEn: "Fresh, woody, sweet" },
+  { slug: "women", name: "عطور نسائية", hint: "زهرية، حلوة، أنيقة", nameEn: "Women's fragrances", hintEn: "Floral, sweet, elegant" },
+  { slug: "unisex", name: "عطور للجنسين", hint: "شرقية وعطور للجميع", nameEn: "Unisex fragrances", hintEn: "Oriental and shared scents" },
+  { slug: "skincare", name: "عناية بالبشرة", hint: "غسول، سيروم، مرطب، واقي شمس", nameEn: "Skincare", hintEn: "Cleansers, serums, moisturisers, sunscreen" },
+  { slug: "makeup", name: "مكياج", hint: "ماسكارا، كونسيلر، شفاه، بودرة", nameEn: "Makeup", hintEn: "Mascara, concealer, lips, powder" },
 ];
 
 // أعمدة الجدول بالترتيب الذي نقترحه. يُتعرّف على العمود بعنوانه لا بمكانه.
@@ -19,6 +19,8 @@ export const COLUMNS = [
   { header: "العلامة التجارية", field: "brand" },
   { header: "اختيار النخبة", field: "pick" },
   { header: "الأكثر مبيعاً", field: "bestseller" },
+  { header: "الاسم بالإنجليزي", field: "nameEn" },
+  { header: "لمن يناسب بالإنجليزي", field: "noteEn" },
   { header: "المعرّف", field: "key" },
   { header: "المراجعة", field: "review" },
 ];
@@ -112,6 +114,8 @@ export function parseProducts(text) {
     products.push({
       key,
       name,
+      nameEn: get("nameEn"),
+      noteEn: get("noteEn"),
       brand: get("brand"),
       category,
       note: get("note"),

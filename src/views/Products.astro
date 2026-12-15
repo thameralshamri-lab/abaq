@@ -1,0 +1,82 @@
+---
+import Base from "../layouts/Base.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { categories, products, categoryText } from "../data/products";
+import { breadcrumbLd } from "../lib/format";
+import { getLang, localize, siteText, t } from "../i18n";
+
+const lang = getLang(Astro.url);
+const T = t(lang);
+const L = (p: string) => localize(p, lang);
+
+const groups = categories
+  .map((c) => ({
+    ...c,
+    label: categoryText(c.name, lang).name,
+    items: products
+      .filter((p) => p.category === c.name)
+      .sort((a, b) => Number(!!b.bestseller) - Number(!!a.bestseller) || Number(!!b.pick) - Number(!!a.pick)),
+  }))
+  .filter((g) => g.items.length > 0);
+
+const jsonLd = [
+  breadcrumbLd([
+    { name: T.home, path: L("/") },
+    { name: T.products, path: L("/products/") },
+  ]),
+];
+---
+
+<Base title={T.productsTitle} description={T.productsDescription(siteText(lang).name)} jsonLd={jsonLd}>
+  <div class="container">
+    <h1>{T.productsTitle}</h1>
+    <p class="narrow">{T.productsIntro}</p>
+
+    <aside class="disclosure-box narrow" aria-label={T.disclosureLabel}>
+      <p>
+        <strong>{T.disclosureLabel}:</strong> {T.productsDisclosure} <a href={L("/disclosure/")}>{T.details}</a>
+      </p>
+    </aside>
+
+    <nav class="jump" aria-label={T.sections}>
+      {groups.map((g) => <a href={`#${g.slug}`}>{g.label}</a>)}
+    </nav>
+
+    {
+      groups.map((g) => (
+        <section id={g.slug}>
+          <h2>{g.label}</h2>
+          <div class="grid">
+            {g.items.map((p) => (
+              <ProductCard product={p} />
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block: 1.5rem 0.5rem;
+  }
+  .jump a {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.3rem 1rem;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .jump a:hover {
+    border-color: var(--accent);
+  }
+  section {
+    scroll-margin-top: 1rem;
+  }
+</style>

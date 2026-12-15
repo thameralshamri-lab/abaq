@@ -1,0 +1,147 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Card from "../components/Card.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { site } from "../site.config";
+import { categories as cats, products, categoryText } from "../data/products";
+import { getLang, localize, siteText, t } from "../i18n";
+
+const lang = getLang(Astro.url);
+const T = t(lang);
+const s = siteText(lang);
+const L = (p: string) => localize(p, lang);
+
+const reviews = (await getCollection(lang === "en" ? "reviewsEn" : "reviews")).sort((a, b) => +b.data.published - +a.data.published);
+const comparisons = (await getCollection(lang === "en" ? "comparisonsEn" : "comparisons")).sort(
+  (a, b) => +b.data.published - +a.data.published,
+);
+
+const categories = cats.map((c) => ({
+  ...c,
+  ...categoryText(c.name, lang),
+  count: products.filter((p) => p.category === c.name).length,
+}));
+const bestsellers = products.filter((p) => p.bestseller).slice(0, 6);
+const picks = products.filter((p) => p.pick).slice(0, 6);
+
+const jsonLd = [
+  { "@context": "https://schema.org", "@type": "WebSite", name: s.name, url: site.url, inLanguage: lang, description: s.description },
+];
+---
+
+<Base title={s.name} jsonLd={jsonLd}>
+  <div class="container">
+    <section class="hero">
+      <div class="hero-inner">
+        <h1>{s.name}<span class="sr-only">: {s.tagline}</span></h1>
+      </div>
+      <p class="hero-tagline">{s.tagline}</p>
+    </section>
+
+    <section aria-labelledby="cats">
+      <h2 id="cats">{T.categories}</h2>
+      <div class="cat-grid">
+        {
+          categories.map((c) =>
+            c.count > 0 ? (
+              <a class="cat" href={L(`/products/#${c.slug}`)}>
+                {c.name}
+                <span>{c.hint}</span>
+              </a>
+            ) : (
+              <div class="cat" style="opacity:.6">
+                {c.name}
+                <span>{T.soon}</span>
+              </div>
+            ),
+          )
+        }
+      </div>
+    </section>
+
+    {
+      bestsellers.length > 0 && (
+        <section aria-labelledby="best">
+          <div class="section-head">
+            <h2 id="best">{T.bestseller}</h2>
+            <a href={L("/products/")}>{T.allProducts}</a>
+          </div>
+          <div class="grid">
+            {bestsellers.map((p) => (
+              <ProductCard product={p} />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      picks.length > 0 && (
+        <section aria-labelledby="picks">
+          <div class="section-head">
+            <h2 id="picks">{T.picks}</h2>
+            <a href={L("/products/")}>{T.allProducts}</a>
+          </div>
+          <div class="grid">
+            {picks.map((p) => (
+              <ProductCard product={p} />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <section aria-labelledby="latest">
+      <div class="section-head">
+        <h2 id="latest">{T.latestReviews}</h2>
+        <a href={L("/reviews/")}>{T.allReviews}</a>
+      </div>
+      <div class="grid">
+        {
+          reviews.slice(0, 6).map((r) => (
+            <Card
+              href={L(`/reviews/${r.id}/`)}
+              title={r.data.product}
+              text={r.data.verdict}
+              tag={categoryText(r.data.category, lang).name}
+            />
+          ))
+        }
+      </div>
+    </section>
+
+    <section aria-labelledby="vs">
+      <div class="section-head">
+        <h2 id="vs">{T.comparisons}</h2>
+        <a href={L("/compare/")}>{T.allComparisons}</a>
+      </div>
+      <div class="grid">
+        {
+          comparisons.slice(0, 4).map((c) => (
+            <Card
+              href={L(`/compare/${c.id}/`)}
+              title={c.data.title}
+              text={c.data.description}
+              tag={categoryText(c.data.category, lang).name}
+            />
+          ))
+        }
+      </div>
+    </section>
+
+    <section aria-labelledby="why" class="narrow">
+      <h2 id="why">{T.whyTrust(s.name)}</h2>
+      <ul>
+        {
+          T.why.map(([a, b]) => (
+            <li>
+              <strong>{a}</strong> {b}
+            </li>
+          ))
+        }
+      </ul>
+      <p><a href={L("/methodology/")}>{T.readMethodology}</a></p>
+    </section>
+  </div>
+</Base>

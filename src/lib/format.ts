@@ -1,8 +1,9 @@
 import { site } from "../site.config";
+import { siteText, type Lang } from "../i18n";
 
-// تاريخ بالأرقام العربية والتقويم الميلادي، مثال: ٥ ديسمبر ٢٠٢٦
-export function formatDate(date: Date): string {
-  return new Intl.DateTimeFormat("ar-SA-u-ca-gregory", { dateStyle: "long" }).format(date);
+// التاريخ حسب اللغة: «٥ ديسمبر ٢٠٢٦» أو «5 December 2026»
+export function formatDate(date: Date, lang: Lang = "ar"): string {
+  return new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "ar-SA-u-ca-gregory", { dateStyle: "long" }).format(date);
 }
 
 export function breadcrumbLd(items: { name: string; path: string }[]) {
@@ -31,17 +32,25 @@ export function faqLd(items: { q: string; a: string }[]) {
   };
 }
 
-export function articleLd(opts: { title: string; description: string; path: string; published: Date; updated?: Date }) {
+export function articleLd(opts: {
+  title: string;
+  description: string;
+  path: string;
+  published: Date;
+  updated?: Date;
+  lang?: Lang;
+}) {
+  const name = siteText(opts.lang ?? "ar").name;
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: opts.title,
     description: opts.description,
-    inLanguage: "ar",
+    inLanguage: opts.lang ?? "ar",
     datePublished: opts.published.toISOString(),
     dateModified: (opts.updated ?? opts.published).toISOString(),
     mainEntityOfPage: new URL(opts.path, site.url).href,
-    author: { "@type": "Organization", name: site.name, url: site.url },
-    publisher: { "@type": "Organization", name: site.name, url: site.url },
+    author: { "@type": "Organization", name, url: site.url },
+    publisher: { "@type": "Organization", name, url: site.url },
   };
 }

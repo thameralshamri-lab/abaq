@@ -4,9 +4,9 @@ import { z } from "astro/zod";
 
 const faq = z.array(z.object({ q: z.string(), a: z.string() })).default([]);
 
-const reviews = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/reviews" }),
-  schema: z.object({
+// المراجعات العربية في src/content/reviews والإنجليزية في src/content/en/reviews بنفس اسم الملف.
+// قيمة category تبقى بالعربي في اللغتين (هي معرّف القسم)، وتُترجم عند العرض.
+const reviewSchema = z.object({
     title: z.string(),
     description: z.string(),
     product: z.string(),
@@ -24,12 +24,9 @@ const reviews = defineCollection({
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
     faq,
-  }),
-});
+  });
 
-const comparisons = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/comparisons" }),
-  schema: z.object({
+const comparisonSchema = z.object({
     title: z.string(),
     description: z.string(),
     category: z.string(),
@@ -43,7 +40,17 @@ const comparisons = defineCollection({
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
     faq,
-  }),
+  });
+
+const reviews = defineCollection({ loader: glob({ pattern: "*.md", base: "./src/content/reviews" }), schema: reviewSchema });
+const reviewsEn = defineCollection({ loader: glob({ pattern: "*.md", base: "./src/content/en/reviews" }), schema: reviewSchema });
+const comparisons = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/comparisons" }),
+  schema: comparisonSchema,
+});
+const comparisonsEn = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/en/comparisons" }),
+  schema: comparisonSchema,
 });
 
-export const collections = { reviews, comparisons };
+export const collections = { reviews, reviewsEn, comparisons, comparisonsEn };

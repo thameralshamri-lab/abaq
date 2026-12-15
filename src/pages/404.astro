@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 ---
 
-<Base title="الصفحة غير موجودة" noindex>
+<Base title="الصفحة غير موجودة · Page not found" noindex alternates={false}>
   <div class="container narrow" style="text-align:center">
     <h1>الصفحة غير موجودة</h1>
     <p>يبدو أن هذه الرائحة تبخّرت. جرّب الصفحة الرئيسية أو تصفّح المراجعات.</p>
@@ -10,5 +10,13 @@ import Base from "../layouts/Base.astro";
       <a class="btn" href="/">الرئيسية</a>
       <a class="btn" href="/reviews/">المراجعات</a>
     </p>
+    <div lang="en" dir="ltr" style="margin-block-start:2.5rem">
+      <h2>Page not found</h2>
+      <p>This scent seems to have evaporated. Try the home page or browse the reviews.</p>
+      <p>
+        <a class="btn" href="/en/">Home</a>
+        <a class="btn" href="/en/reviews/">Reviews</a>
+      </p>
+    </div>
   </div>
 </Base>

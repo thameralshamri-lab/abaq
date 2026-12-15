@@ -1,0 +1,34 @@
+---
+import Base from "../../layouts/Base.astro";
+import { site } from "../../site.config";
+---
+
+<Base title="About" description={`About ${site.nameEn}: an independent site that picks the best products and reviews them honestly.`}>
+  <article class="container narrow prose">
+    <h1>About us</h1>
+    <p>
+      <em>Al Nokhba</em> means “the elite” in Arabic: the very best of something. That is the idea behind the site. Instead
+      of you jumping between dozens of stores and thousands of products, we pick the best and most popular options in each
+      category and put them in one place, with an honest opinion on who each one suits.
+    </p>
+    <p>
+      {site.nameEn} started because most perfume and beauty content is either thinly disguised advertising or foreign
+      reviews that ignore our climate, our taste and our local stores. We try to offer the alternative: plain language that
+      tells you when a product is right for you and when it isn't.
+    </p>
+
+    <h2>What we offer</h2>
+    <ul>
+      <li>Detailed <a href="/en/reviews/">reviews</a>, one product per page.</li>
+      <li>Head-to-head <a href="/en/compare/">comparisons</a> of two similar products, with a clear verdict.</li>
+    </ul>
+
+    <h2>How we make money</h2>
+    <p>
+      Through affiliate commissions: if you buy through some of our links, the store may pay us a share, at no extra cost
+      to you. That is what lets us keep the content free. The details are on our <a href="/en/disclosure/">disclosure page</a>.
+    </p>
+
+    <p>Have a question, or a product you'd like us to review? <a href="/en/contact/">Get in touch</a>.</p>
+  </article>
+</Base>

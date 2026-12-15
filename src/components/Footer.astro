@@ -1,5 +1,9 @@
 ---
-import { site } from "../site.config";
+import { getLang, localize, siteText, t } from "../i18n";
+const lang = getLang(Astro.url);
+const T = t(lang);
+const s = siteText(lang);
+const L = (p: string) => localize(p, lang);
 const year = new Date().getFullYear();
 ---
 
@@ -7,38 +11,32 @@ const year = new Date().getFullYear();
   <div class="container">
     <div class="cols">
       <div>
-        <h2>{site.name}</h2>
-        <p>{site.description}</p>
+        <h2>{s.name}</h2>
+        <p>{s.description}</p>
       </div>
       <div>
-        <h2>تصفّح</h2>
+        <h2>{T.browse}</h2>
         <ul>
-          <li><a href="/products/">المنتجات</a></li>
-          <li><a href="/reviews/">المراجعات</a></li>
-          <li><a href="/compare/">المقارنات</a></li>
-          <li><a href="/methodology/">منهجية المراجعة</a></li>
+          <li><a href={L("/products/")}>{T.products}</a></li>
+          <li><a href={L("/reviews/")}>{T.reviews}</a></li>
+          <li><a href={L("/compare/")}>{T.compare}</a></li>
+          <li><a href={L("/methodology/")}>{T.methodologyFull}</a></li>
         </ul>
       </div>
       <div>
-        <h2>عن الموقع</h2>
+        <h2>{T.aboutSite}</h2>
         <ul>
-          <li><a href="/about/">من نحن</a></li>
-          <li><a href="/disclosure/">إفصاح العمولة</a></li>
-          <li><a href="/privacy/">سياسة الخصوصية</a></li>
-          <li><a href="/contact/">تواصل معنا</a></li>
+          <li><a href={L("/about/")}>{T.about}</a></li>
+          <li><a href={L("/disclosure/")}>{T.disclosure}</a></li>
+          <li><a href={L("/privacy/")}>{T.privacy}</a></li>
+          <li><a href={L("/contact/")}>{T.contact}</a></li>
         </ul>
       </div>
     </div>
     <div class="fine">
-      <p>
-        <strong>إفصاح:</strong> يحتوي هذا الموقع على روابط تسويق بالعمولة (أفلييت). عند الشراء عبرها قد نحصل على
-        عمولة من المتجر دون أن يتغيّر السعر عليك. لا تؤثر العمولة على تقييماتنا، ولا نقبل مقابلاً لنشر مراجعة إيجابية.
-      </p>
-      <p>
-        الأسعار والتوفّر يتغيّران باستمرار، فتحقق منهما في المتجر قبل الشراء. المحتوى لأغراض المعلومات العامة ولا
-        يُغني عن استشارة طبيب الجلدية عند وجود حالة جلدية أو حساسية.
-      </p>
-      <p>© {year} {site.name}. جميع الحقوق محفوظة. أسماء المنتجات والعلامات التجارية ملك لأصحابها.</p>
+      <p><strong>{T.disclosureLabel}:</strong> {T.footerDisclosure}</p>
+      <p>{T.footerPrices}</p>
+      <p>© {year} {s.name}. {T.rights}</p>
     </div>
   </div>
 </footer>

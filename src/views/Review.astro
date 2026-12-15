@@ -1,0 +1,101 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import Base from "../layouts/Base.astro";
+import DisclosureNote from "../components/DisclosureNote.astro";
+import BuyButton from "../components/BuyButton.astro";
+import Faq from "../components/Faq.astro";
+import { categoryText } from "../data/products";
+import { formatDate, breadcrumbLd, faqLd, articleLd } from "../lib/format";
+import { getLang, localize, t } from "../i18n";
+
+interface Props {
+  entry: CollectionEntry<"reviews"> | CollectionEntry<"reviewsEn">;
+}
+
+const lang = getLang(Astro.url);
+const T = t(lang);
+const L = (p: string) => localize(p, lang);
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const path = L(`/reviews/${entry.id}/`);
+
+const jsonLd = [
+  articleLd({ title: d.title, description: d.description, path, published: d.published, updated: d.updated, lang }),
+  breadcrumbLd([
+    { name: T.home, path: L("/") },
+    { name: T.reviews, path: L("/reviews/") },
+    { name: d.product, path },
+  ]),
+  faqLd(d.faq),
+].filter(Boolean) as object[];
+---
+
+<Base title={d.title} description={d.description} type="article" jsonLd={jsonLd}>
+  <article class="container narrow">
+    <nav class="breadcrumbs" aria-label={T.breadcrumbs}>
+      <a href={L("/")}>{T.home}</a> {T.crumbSep} <a href={L("/reviews/")}>{T.reviews}</a> {T.crumbSep} <span>{d.product}</span>
+    </nav>
+
+    <span class="tag">{categoryText(d.category, lang).name}</span>
+    <h1>{d.title}</h1>
+    <p class="meta">
+      {T.published} <time datetime={d.published.toISOString()}>{formatDate(d.published, lang)}</time>
+      {
+        d.updated && (
+          <>
+            {" · "}
+            {T.updated} <time datetime={d.updated.toISOString()}>{formatDate(d.updated, lang)}</time>
+          </>
+        )
+      }
+      {" · "}
+      <span class:list={["basis", d.basis]}>{d.basis === "research" ? T.researchReview : T.personal}</span>
+    </p>
+
+    <DisclosureNote basis={d.basis} />
+
+    <section class="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title" style="margin-block-start:0">{T.quickSummary}</h2>
+      <p class="verdict">{d.verdict}</p>
+      <div class="fit">
+        <div>
+          <h3>{T.suitsYou}</h3>
+          <ul>{d.bestFor.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        <div>
+          <h3>{T.notForYou}</h3>
+          <ul>{d.notFor.map((x) => <li>{x}</li>)}</ul>
+        </div>
+      </div>
+      <div class="buy">
+        <BuyButton linkKey={d.linkKey} label={d.product} />
+        <p class="buy-note">{T.priceNote}</p>
+      </div>
+    </section>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <h2>{T.prosCons}</h2>
+    <div class="pros-cons">
+      <div class="pros">
+        <h3>{T.pros}</h3>
+        <ul>{d.pros.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="cons">
+        <h3>{T.cons}</h3>
+        <ul>{d.cons.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </div>
+
+    <Faq items={d.faq} />
+
+    <section class="summary">
+      <h2 style="margin-block-start:0">{T.decided}</h2>
+      <p>{d.verdict}</p>
+      <BuyButton linkKey={d.linkKey} label={d.product} />
+    </section>
+  </article>
+</Base>
