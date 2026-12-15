@@ -154,36 +154,55 @@ article.narrow { margin-inline: auto; }
 main { padding-block: 0 5rem; }
 main > .container:first-child:not(:has(> .hero)) { padding-block-start: 3rem; }
 
-/* البطل: يمتد بعرض الشاشة، فاتح، والاسم بالثلث في الوسط */
+/* البطل: صورة الخزامى بعرض الشاشة، والاسم بالثلث فوقها */
 .hero {
   position: relative;
   overflow: hidden;
   isolation: isolate;
   margin-inline: calc(50% - 50vw);
   margin-block-end: 1rem;
-  min-block-size: clamp(260px, 42vh, 420px);
+  min-block-size: clamp(340px, 62vh, 580px);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
   padding: clamp(2.5rem, 6vw, 4rem) 1.5rem;
-  background: linear-gradient(180deg, var(--accent-soft) 0%, #faf8fd 70%, var(--bg) 100%);
-  border-block-end: var(--hair);
+  background: #3e2f66;
+}
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 50% 32%;
+  z-index: -2;
+}
+/* تعتيم بنفسجي خفيف حتى يبقى الاسم واضحاً فوق الصورة */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at center, rgba(38, 26, 66, 0.35), rgba(38, 26, 66, 0.6) 75%),
+    linear-gradient(180deg, rgba(38, 26, 66, 0.15), rgba(38, 26, 66, 0.45));
 }
 .hero > .hero-inner,
 .hero > .hero-tagline { position: relative; z-index: 1; }
 .hero h1 {
-  color: var(--deep);
+  color: #fff;
   font-family: var(--font-logo);
   font-weight: 400;
   -webkit-text-stroke: 1px currentColor;
+  text-shadow: 0 2px 18px rgba(20, 12, 40, 0.45);
   margin: 0;
   font-size: clamp(3.2rem, 9vw, 5.6rem);
   line-height: 1.5;
   padding-block-end: 0.3em;
 }
-.hero-tagline { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+.hero-tagline { margin: 0; color: #f3eefb; font-size: 0.95rem; text-shadow: 0 1px 10px rgba(20, 12, 40, 0.5); }
 
 /* الأزرار: مستطيلة بخط رفيع */
 .btn {
@@ -356,6 +375,6 @@ html[lang="en"] .site-nav { font-size: 0.76rem; gap: 1.15rem; }
   html[lang="en"] .site-nav { justify-content: center; gap: 0.2rem 1rem; }
   .site-nav a { white-space: nowrap; }
   .hero > .hero-tagline { padding-inline: 2.4rem; }
-  .hero { min-block-size: 0; padding-block: 2.5rem 4.5rem; }
+  .hero { min-block-size: 360px; }
   .cat { padding: 1.2rem 1rem; }
 }
