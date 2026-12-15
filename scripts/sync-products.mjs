@@ -30,7 +30,10 @@ async function load() {
 }
 
 const text = (await load()).replace(/\r\n/g, "\n");
-const { products, warnings, missingHeaders } = parseProducts(text);
+// الأعمدة الإنجليزية مطلوبة في المزامنة، حتى لا تُمسح النصوص الإنجليزية من الموقع إن حُذفت من الجدول بالخطأ.
+const { products, warnings, missingHeaders } = parseProducts(text, {
+  required: ["اسم المنتج", "القسم", "الاسم بالإنجليزي", "لمن يناسب بالإنجليزي"],
+});
 
 if (missingHeaders.length) {
   console.error(`::error::الجدول ينقصه الأعمدة: ${missingHeaders.join("، ")}. لم يتغيّر الموقع.`);

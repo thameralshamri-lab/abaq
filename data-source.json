@@ -1,6 +1,6 @@
 {
   "//": "رابط جدول Google المنشور بصيغة CSV (ملف ← مشاركة ← نشر على الويب ← CSV). اتركه فارغاً لإيقاف المزامنة.",
-  "productsCsvUrl": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTmo4MdUQuE3zCdzWF9qwmQLNQU3WgU_t480tyu_SwCgea4ud1_AcQ6mBpS4YL6pnbwMk88mjzg8EO9/pub?gid=709112955&single=true&output=csv",
+  "productsCsvUrl": "https://docs.google.com/spreadsheets/d/e/2PACX-1vREVDWyF4CuUVetPfjzWFHJWhd-7smVN7QxbaUdzRFZZhRODRNyYuQ_X2O1B2pKJcCvFCsXOAE7Sooe/pub?output=csv",
   "//syncPaused": "true يوقف المزامنة مؤقتاً (مثلاً أثناء تحديث أعمدة الجدول). أعده false بعد التحديث.",
-  "syncPaused": true
+  "syncPaused": false
 }
