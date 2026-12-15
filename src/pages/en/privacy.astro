@@ -1,0 +1,108 @@
+---
+import Base from "../../layouts/Base.astro";
+import { site } from "../../site.config";
+import ContactEmail from "../../components/ContactEmail.astro";
+import { formatDate } from "../../lib/format";
+---
+
+<Base
+  title="Privacy policy"
+  description={`How ${site.nameEn} handles your personal data, in line with Saudi Arabia's Personal Data Protection Law.`}
+>
+  <article class="container narrow prose">
+    <h1>Privacy policy</h1>
+    <p class="meta">Last updated: {formatDate(new Date(site.policyUpdated), "en")}</p>
+
+    <p>
+      This policy explains how {site.nameEn} (“the site”, “we”) handles its visitors' personal data. We comply with the
+      <strong>Personal Data Protection Law</strong> of the Kingdom of Saudi Arabia and its implementing regulations. If the
+      Arabic and English versions of this policy differ, the Arabic version prevails.
+    </p>
+
+    <h2>1. Data controller</h2>
+    <p>
+      The party responsible for processing data on this site is: {site.owner}.<br />
+      For anything related to privacy, contact: <ContactEmail />
+    </p>
+
+    <h2>2. In short</h2>
+    <ul>
+      <li>We don't ask you to create an account, and we don't collect your name, phone number or address.</li>
+      <li>We don't currently use analytics or advertising tools that track you.</li>
+      <li>We don't sell or rent your data to anyone.</li>
+      <li>When you click a buy link you move to the store's site, and its own privacy policy applies.</li>
+    </ul>
+
+    <h2>3. Data that may be collected</h2>
+    <h3>a) Server logs</h3>
+    <p>
+      Our site is run by a hosting provider. Like any website, the provider may automatically log technical data when you
+      visit, such as your IP address, browser type, time of visit and the page requested. This data is used only to run
+      the site and protect it from attacks and faults, and is deleted according to the hosting provider's policy.
+    </p>
+    <h3>b) Correspondence</h3>
+    <p>
+      If you email us, we keep your message and email address to reply and follow up on your request. We don't use it for
+      marketing, and we delete it once it is no longer needed or when you ask.
+    </p>
+    <h3>c) What we don't collect</h3>
+    <p>
+      The site has no sign-up, comment or payment forms. Fonts and files are served from our own server, so we don't send
+      your visit data to third-party font or library services.
+    </p>
+
+    <h2>4. Cookies</h2>
+    <p>
+      Our site itself sets no tracking or advertising cookies. But when you click an affiliate link and reach a store's
+      site, the store or affiliate network may set cookies to record that the visit came from us and to credit a commission
+      if you buy. Those cookies are governed by the store's privacy policy, and you can delete or block them in your browser
+      settings.
+    </p>
+
+    <h2>5. External links</h2>
+    <p>
+      The site links to stores and other websites. We are not responsible for their privacy practices, and we recommend
+      reading any store's privacy policy before buying from it or entering your details.
+    </p>
+
+    <h2>6. Data sharing</h2>
+    <p>
+      We don't share your personal data with third parties, except with the service providers we need to run the site
+      (such as hosting and email) and only as far as necessary, or when required by law or a competent authority.
+    </p>
+    <p>
+      Some service providers' servers may be outside the Kingdom. In that case we follow the legal requirements for
+      transferring data outside the Kingdom.
+    </p>
+
+    <h2>7. Your rights</h2>
+    <p>Under the Personal Data Protection Law, you have the right to:</p>
+    <ul>
+      <li><strong>Be informed:</strong> know how and why we collect your data, and on what legal basis.</li>
+      <li><strong>Access:</strong> request a copy of the personal data we hold about you.</li>
+      <li><strong>Correction:</strong> ask us to correct, complete or update your data.</li>
+      <li><strong>Destruction:</strong> ask us to delete your data once we no longer need it.</li>
+      <li><strong>Withdraw consent:</strong> where processing is based on your consent, you can withdraw it at any time.</li>
+    </ul>
+    <p>
+      To exercise any of these rights, write to <ContactEmail /> and we will reply within the period the law sets. You also
+      have the right to complain to the Saudi Data and AI Authority (SDAIA) as the competent authority.
+    </p>
+
+    <h2>8. Data security</h2>
+    <p>
+      The site runs over an encrypted connection (HTTPS), and we take reasonable measures to protect the little data that
+      may reach us. No system on the internet is completely secure, but we reduce the risk by not collecting what we don't
+      need.
+    </p>
+
+    <h2>9. Children</h2>
+    <p>The site is not aimed at children, and we don't knowingly collect data from anyone under 18.</p>
+
+    <h2>10. Changes to this policy</h2>
+    <p>
+      We may update this policy, for example if we add an analytics tool or a newsletter. We will then update this page and
+      the date at the top, and if the change is material and needs your consent, we will ask for it before applying it.
+    </p>
+  </article>
+</Base>

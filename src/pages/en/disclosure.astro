@@ -1,0 +1,60 @@
+---
+import Base from "../../layouts/Base.astro";
+import { site } from "../../site.config";
+import ContactEmail from "../../components/ContactEmail.astro";
+import { formatDate } from "../../lib/format";
+---
+
+<Base
+  title="Affiliate disclosure"
+  description={`How ${site.nameEn} makes money, what affiliate links are, and how we keep our reviews independent.`}
+>
+  <article class="container narrow prose">
+    <h1>Affiliate disclosure</h1>
+    <p class="meta">Last updated: {formatDate(new Date(site.policyUpdated), "en")}</p>
+
+    <h2>In short</h2>
+    <p>
+      Some links on {site.nameEn} are affiliate links. If you click one and buy from the store, the store may pay us a
+      percentage of the purchase. <strong>You don't pay anything extra</strong>: the price is the same whether you arrive
+      through our link or go to the store directly.
+    </p>
+
+    <h2>What are affiliate links?</h2>
+    <p>
+      We are members of affiliate programmes run by stores that sell perfume and beauty products in Saudi Arabia. Each store
+      gives us a special link with an identifier, so it knows the visit came from our site. If a purchase happens within a
+      period the store sets, we earn a commission under its terms.
+    </p>
+    <p>
+      On our pages these links usually appear on buttons such as “Check the price”. Every page that contains affiliate links
+      shows a clear notice at the top.
+    </p>
+
+    <h2>How we stay independent</h2>
+    <ul>
+      <li><strong>Commissions don't buy ratings.</strong> We accept no money or gifts for a positive review or a higher place in a comparison.</li>
+      <li><strong>We list the downsides.</strong> Every review has pros, cons and a “maybe not for you if” list.</li>
+      <li><strong>We recommend the cheaper alternative when it fits better</strong>, even if it earns us less or nothing.</li>
+      <li><strong>We say where our opinion comes from.</strong> Every review is labelled as hands-on or research-based.</li>
+      <li><strong>We disclose free products.</strong> If a brand or store sends us a product for free, we say so in that review.</li>
+    </ul>
+
+    <h2>Prices and availability</h2>
+    <p>
+      Prices, offers and stock change constantly and differ between stores, so our reviews don't rely on fixed prices.
+      Please check the final price on the store's page before buying. Purchase, payment, delivery and returns are handled
+      entirely by the store under its own terms; we are not involved in them.
+    </p>
+
+    <h2>Affiliate cookies</h2>
+    <p>
+      When you click an affiliate link, the store or affiliate network may place a cookie in your browser to track the
+      purchase. This happens on the store's site and is governed by its privacy policy. See our
+      <a href="/en/privacy/">privacy policy</a> for details.
+    </p>
+
+    <h2>Questions?</h2>
+    <p>Write to us at <ContactEmail />.</p>
+  </article>
+</Base>

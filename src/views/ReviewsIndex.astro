@@ -1,0 +1,38 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Card from "../components/Card.astro";
+import { categoryText } from "../data/products";
+import { getLang, localize, t } from "../i18n";
+
+const lang = getLang(Astro.url);
+const T = t(lang);
+const reviews = (await getCollection(lang === "en" ? "reviewsEn" : "reviews")).sort((a, b) => +b.data.published - +a.data.published);
+const categories = [...new Set(reviews.map((r) => r.data.category))];
+const anchor = (c: string) => c.replace(/\s+/g, "-");
+---
+
+<Base title={T.reviews} description={T.reviewsDescription}>
+  <div class="container">
+    <h1>{T.reviews}</h1>
+    <p>
+      {T.reviewsIntroA} <strong>{T.personal}</strong> {T.reviewsIntroB} <strong>{T.researchReview}</strong>{T.reviewsIntroC}
+      {" "}<a href={localize("/methodology/", lang)}>{T.methodologyFull}</a>.
+    </p>
+
+    {
+      categories.map((cat) => (
+        <section id={anchor(cat)}>
+          <h2>{categoryText(cat, lang).name}</h2>
+          <div class="grid">
+            {reviews
+              .filter((r) => r.data.category === cat)
+              .map((r) => (
+                <Card href={localize(`/reviews/${r.id}/`, lang)} title={r.data.product} text={r.data.verdict} tag={r.data.brand} />
+              ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</Base>

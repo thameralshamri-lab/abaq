@@ -1,0 +1,23 @@
+---
+import Base from "../../layouts/Base.astro";
+import { site } from "../../site.config";
+import ContactEmail from "../../components/ContactEmail.astro";
+---
+
+<Base title="Contact" description={`How to get in touch with the ${site.nameEn} team.`}>
+  <article class="container narrow prose">
+    <h1>Contact us</h1>
+    <p>We'd love to hear from you, whether you have:</p>
+    <ul>
+      <li>A question about a product or review</li>
+      <li>A product you'd like us to review</li>
+      <li>A correction to something inaccurate</li>
+      <li>A request about your personal data</li>
+    </ul>
+    <p>
+      Write to us at: <strong><ContactEmail /></strong>
+    </p>
+    <h2>Please note</h2>
+    <p>We are not a store and don't sell products directly. Questions about orders, delivery and returns should go to the store you bought from.</p>
+  </article>
+</Base>

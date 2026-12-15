@@ -1,28 +1,32 @@
 ---
 import BuyButton from "./BuyButton.astro";
-import type { Product } from "../data/products";
+import { productText, type Product } from "../data/products";
+import { getLang, localize, t } from "../i18n";
 
 interface Props {
   product: Product;
 }
 const { product: p } = Astro.props;
+const lang = getLang(Astro.url);
+const T = t(lang);
+const txt = productText(p, lang);
 ---
 
 <article class="product">
   <div class="top">
     {(p.pick || p.bestseller) && (
       <div class="badges">
-        {p.bestseller && <span class="badge badge-best">الأكثر مبيعاً</span>}
-        {p.pick && <span class="badge badge-pick">اختيار النخبة</span>}
+        {p.bestseller && <span class="badge badge-best">{T.bestseller}</span>}
+        {p.pick && <span class="badge badge-pick">{T.pick}</span>}
       </div>
     )}
     {p.brand && <span class="brand">{p.brand}</span>}
   </div>
-  <h3>{p.name}</h3>
-  <p>{p.note}</p>
+  <h3>{txt.name}</h3>
+  <p>{txt.note}</p>
   <div class="actions">
     <BuyButton product={p} />
-    {p.review && <a class="review-link" href={`/reviews/${p.review}/`}>اقرأ المراجعة</a>}
+    {p.review && <a class="review-link" href={localize(`/reviews/${p.review}/`, lang)}>{T.readReview}</a>}
   </div>
 </article>
 

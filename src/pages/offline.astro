@@ -2,10 +2,15 @@
 import Base from "../layouts/Base.astro";
 ---
 
-<Base title="لا يوجد اتصال" noindex>
+<Base title="لا يوجد اتصال · Offline" noindex alternates={false}>
   <div class="container narrow" style="text-align:center">
     <h1>لا يوجد اتصال بالإنترنت</h1>
     <p>يبدو أنك غير متصل الآن. الصفحات التي فتحتها سابقاً ما زالت متاحة، وعند عودة الاتصال يعمل كل شيء كالمعتاد.</p>
     <p><a class="btn" href="/">الرئيسية</a></p>
+    <div lang="en" dir="ltr" style="margin-block-start:2rem">
+      <h2>You're offline</h2>
+      <p>Pages you opened before are still available, and everything works as usual once you're back online.</p>
+      <p><a class="btn" href="/en/">Home</a></p>
+    </div>
   </div>
 </Base>

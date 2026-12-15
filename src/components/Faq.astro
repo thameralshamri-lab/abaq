@@ -2,13 +2,15 @@
 interface Props {
   items: { q: string; a: string }[];
 }
+import { getLang, t } from "../i18n";
 const { items } = Astro.props;
+const T = t(getLang(Astro.url));
 ---
 
 {
   items.length > 0 && (
     <section class="faq">
-      <h2>أسئلة شائعة</h2>
+      <h2>{T.faq}</h2>
       {items.map((item) => (
         <details>
           <summary>{item.q}</summary>

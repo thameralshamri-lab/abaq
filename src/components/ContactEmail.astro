@@ -1,6 +1,8 @@
 ---
 // يعرض بريد التواصل إن وُجد في الإعدادات، وإلا يعرض نصاً بديلاً.
 import { site } from "../site.config";
+import { getLang } from "../i18n";
+const lang = getLang(Astro.url);
 ---
 
-{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <span>سيُضاف بريد التواصل قريباً</span>}
+{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <span>{lang === "en" ? "A contact email will be added soon" : "سيُضاف بريد التواصل قريباً"}</span>}

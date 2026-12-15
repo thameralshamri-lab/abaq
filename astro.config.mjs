@@ -5,5 +5,10 @@ import { site } from "./src/site.config.ts";
 export default defineConfig({
   site: site.url,
   trailingSlash: "always",
-  integrations: [sitemap({ filter: (page) => !page.includes("/offline/") })],
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes("/offline/"),
+      i18n: { defaultLocale: "ar", locales: { ar: "ar-SA", en: "en" } },
+    }),
+  ],
 });

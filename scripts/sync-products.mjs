@@ -10,7 +10,11 @@ const arg = process.argv[2];
 
 async function load() {
   if (arg) return readFileSync(arg, "utf8");
-  const { productsCsvUrl: url } = JSON.parse(readFileSync("data-source.json", "utf8"));
+  const { productsCsvUrl: url, syncPaused } = JSON.parse(readFileSync("data-source.json", "utf8"));
+  if (syncPaused) {
+    console.log("المزامنة متوقفة مؤقتاً (syncPaused في data-source.json).");
+    process.exit(0);
+  }
   if (!url) {
     console.log("لا يوجد رابط جدول في data-source.json، فلا مزامنة.");
     process.exit(0);

@@ -1,6 +1,7 @@
 ---
 // زر الشراء. يقبل منتجاً مباشرة، أو مفتاح منتج (linkKey) من المراجعات والمقارنات.
 import { findProduct, type Product } from "../data/products";
+import { getLang, storeName, t } from "../i18n";
 
 interface Props {
   product?: Product;
@@ -8,24 +9,26 @@ interface Props {
   label?: string;
 }
 
+const lang = getLang(Astro.url);
+const T = t(lang);
 const { product, linkKey, label: name } = Astro.props;
 const p = product ?? (linkKey ? findProduct(linkKey) : undefined);
 const ready = Boolean(p?.url && /^https?:\/\//.test(p.url));
 
-if (!ready) {
+if (!ready && lang === "ar") {
   console.warn(`[النخبة] لا يوجد رابط شراء لـ «${p?.name ?? name ?? linkKey}». أضفه في جدول Google (عمود «رابط الشراء»).`);
 }
 
-const label = p?.store ? `تحقق من السعر في ${p.store}` : "تحقق من السعر والتوفّر";
+const label = p?.store ? T.checkPriceAt(storeName(p.store, lang)) : T.checkPrice;
 ---
 
 {
   ready ? (
     <a class="btn" href={p!.url} rel="sponsored nofollow noopener" target="_blank">
       {label}
-      <span class="sr-only"> (رابط أفلييت، يفتح في نافذة جديدة)</span>
+      <span class="sr-only">{T.affiliateSr}</span>
     </a>
   ) : (
-    <span class="btn" aria-disabled="true">رابط الشراء قريباً</span>
+    <span class="btn" aria-disabled="true">{T.linkSoon}</span>
   )
 }

@@ -1,0 +1,106 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import Base from "../layouts/Base.astro";
+import DisclosureNote from "../components/DisclosureNote.astro";
+import BuyButton from "../components/BuyButton.astro";
+import Faq from "../components/Faq.astro";
+import { categoryText } from "../data/products";
+import { formatDate, breadcrumbLd, faqLd, articleLd } from "../lib/format";
+import { getLang, localize, t } from "../i18n";
+
+interface Props {
+  entry: CollectionEntry<"comparisons"> | CollectionEntry<"comparisonsEn">;
+}
+
+const lang = getLang(Astro.url);
+const T = t(lang);
+const L = (p: string) => localize(p, lang);
+const { entry } = Astro.props;
+const d = entry.data;
+const [a, b] = d.products;
+const { Content } = await render(entry);
+const path = L(`/compare/${entry.id}/`);
+
+const jsonLd = [
+  articleLd({ title: d.title, description: d.description, path, published: d.published, updated: d.updated, lang }),
+  breadcrumbLd([
+    { name: T.home, path: L("/") },
+    { name: T.compare, path: L("/compare/") },
+    { name: `${a.name} ${T.vs} ${b.name}`, path },
+  ]),
+  faqLd(d.faq),
+].filter(Boolean) as object[];
+---
+
+<Base title={d.title} description={d.description} type="article" jsonLd={jsonLd}>
+  <article class="container narrow">
+    <nav class="breadcrumbs" aria-label={T.breadcrumbs}>
+      <a href={L("/")}>{T.home}</a> {T.crumbSep} <a href={L("/compare/")}>{T.compare}</a> {T.crumbSep}{" "}
+      <span>{a.name} {T.vs} {b.name}</span>
+    </nav>
+
+    <span class="tag">{categoryText(d.category, lang).name}</span>
+    <h1>{d.title}</h1>
+    <p class="meta">
+      {T.published} <time datetime={d.published.toISOString()}>{formatDate(d.published, lang)}</time>
+      {
+        d.updated && (
+          <>
+            {" · "}
+            {T.updated} <time datetime={d.updated.toISOString()}>{formatDate(d.updated, lang)}</time>
+          </>
+        )
+      }
+      {" · "}
+      <span class:list={["basis", d.basis]}>{d.basis === "research" ? T.researchCompare : T.personal}</span>
+    </p>
+
+    <DisclosureNote basis={d.basis} />
+
+    <h2>{T.atAGlance}</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{T.criterion}</th>
+            <th scope="col">{a.name}</th>
+            <th scope="col">{b.name}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            d.table.map((row) => (
+              <tr>
+                <th scope="row">{row.criterion}</th>
+                <td>{row.a}</td>
+                <td>{row.b}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <h2>{T.verdict}</h2>
+    <div class="choose">
+      <div>
+        <h3>{T.chooseIf(a.name)}</h3>
+        <p>{d.chooseA}</p>
+        <BuyButton linkKey={a.linkKey} label={a.name} />
+        {a.review && <p class="buy-note"><a href={L(`/reviews/${a.review}/`)}>{T.readFullReview}</a></p>}
+      </div>
+      <div>
+        <h3>{T.chooseIf(b.name)}</h3>
+        <p>{d.chooseB}</p>
+        <BuyButton linkKey={b.linkKey} label={b.name} />
+        {b.review && <p class="buy-note"><a href={L(`/reviews/${b.review}/`)}>{T.readFullReview}</a></p>}
+      </div>
+    </div>
+
+    <Faq items={d.faq} />
+  </article>
+</Base>
