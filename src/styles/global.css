@@ -1,18 +1,23 @@
+/*
+  التصميم: فخامة هادئة (مستوحى من روح المواقع الفاخرة مثل Byredo، دون نسخ):
+  مساحات بيضاء واسعة، خطوط رفيعة، زوايا حادة، ألوان قليلة، واللافندر لمسة لا خلفية.
+*/
 :root {
-  --ink: #241d33;
-  --ink-soft: #5a5068;
+  --ink: #1f1a29;
+  --ink-soft: #6b6577;
   --deep: #4a3878;
   --accent: #6f55a8;
   --accent-ink: #5b4691;
   --lavender: #b39ddb;
-  --accent-soft: #efe9f8;
-  --bg: #f8f6fc;
+  --accent-soft: #f3eefb;
+  --bg: #fcfbfd;
   --card: #ffffff;
-  --line: #e5def0;
+  --line: #e7e2ee;
+  --hair: 1px solid var(--line);
   --good: #2f6b4f;
   --bad: #9b3b3b;
-  --radius: 14px;
-  --max: 1080px;
+  --radius: 0;
+  --max: 1200px;
   --narrow: 760px;
   /* خط النص: Almarai للوضوح. خط العناوين: Amiri للفخامة */
   --font-body: "Almarai", system-ui, sans-serif;
@@ -21,9 +26,16 @@
   --font-logo: "AE Tholoth", "Amiri", serif;
 }
 
+/* خط الثلث لاسم الموقع (Arabeyes ae_Tholoth، رخصة GPL-2، انظر public/fonts/README.txt) */
+@font-face {
+  font-family: "AE Tholoth";
+  src: url("/fonts/ae_Tholoth.ttf") format("truetype");
+  font-display: swap;
+}
+
 * { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
 
 body {
   margin: 0;
@@ -34,88 +46,23 @@ body {
   background: var(--bg);
 }
 
-a { color: var(--deep); text-underline-offset: 0.25em; }
+a { color: var(--deep); text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
 a:hover { color: var(--accent-ink); }
 
-h1, h2, h3, .logo, .verdict {
+h1, h2, h3, .verdict {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 400;
 }
-h1, h2, h3 { line-height: 1.5; color: var(--deep); }
-h1 { font-size: clamp(1.9rem, 4.5vw, 2.75rem); margin-block: 0 0.5em; }
-h2 { font-size: 1.7rem; margin-block: 2em 0.6em; }
-h3 { font-size: 1.3rem; margin-block: 1.5em 0.4em; }
+h1, h2, h3 { line-height: 1.45; color: var(--ink); }
+h1 { font-size: clamp(2rem, 4.5vw, 2.9rem); margin-block: 0 0.6em; }
+h2 { font-size: clamp(1.45rem, 2.6vw, 1.8rem); margin-block: 3rem 1rem; }
+h3 { font-size: 1.25rem; margin-block: 1.5em 0.4em; }
 
 img { max-inline-size: 100%; block-size: auto; }
 
-.container { max-inline-size: var(--max); margin-inline: auto; padding-inline: 1.25rem; }
+.container { max-inline-size: var(--max); margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
 .narrow { max-inline-size: var(--narrow); }
-
-.skip-link {
-  position: absolute;
-  inset-inline-start: 1rem;
-  inset-block-start: -3rem;
-  background: var(--deep);
-  color: #fff;
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  z-index: 10;
-}
-.skip-link:focus { inset-block-start: 1rem; }
-
-/* الهيدر */
-.site-header { background: var(--deep); color: #fff; }
-.site-header .container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  padding-block: 0.9rem;
-}
-.logo { color: #fff; font-family: var(--font-logo); text-decoration: none; font-weight: 400; -webkit-text-stroke: 0.5px currentColor; font-size: 2.3rem; line-height: 1.3; display: flex; align-items: center; gap: 0.5rem; }
-.logo:hover { color: #e6dcff; }
-.site-nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
-.site-nav a { color: #ece6fa; text-decoration: none; font-weight: 400; }
-.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--accent-soft); text-decoration: underline; }
-
-/* شريط الإفصاح */
-.disclosure-bar {
-  background: var(--accent-soft);
-  color: var(--ink);
-  font-size: 0.9rem;
-  padding-block: 0.5rem;
-  border-block-end: 1px solid var(--line);
-}
-.disclosure-bar a { font-weight: 700; }
-
-.disclosure-box {
-  background: var(--accent-soft);
-  border-inline-start: 4px solid var(--accent);
-  border-radius: 8px;
-  padding: 0.85rem 1rem;
-  font-size: 0.95rem;
-  margin-block: 1.25rem;
-}
-.disclosure-box p { margin: 0; }
-.disclosure-box p + p { margin-block-start: 0.4rem; }
-
-main { padding-block: 2.5rem 4rem; }
-
-/* البطل: اسم الموقع فقط في الوسط */
-.hero {
-  background: linear-gradient(135deg, #3e2f66, var(--deep) 45%, #7a5fb3);
-  border-block-end: 3px solid var(--lavender);
-  color: #fff;
-  border-radius: var(--radius);
-  padding-block: clamp(1.25rem, 3vw, 1.75rem);
-  padding-inline: 1.5rem;
-  margin-block-end: 2.5rem;
-  text-align: center;
-}
-.hero-inner { display: flex; align-items: center; justify-content: center; gap: clamp(0.75rem, 3vw, 1.5rem); }
-.hero-tagline { margin: 0.2rem 0 0; color: #ece6fa; font-size: 1rem; }
-.hero h1 { color: #fff; font-family: var(--font-logo); font-weight: 400; -webkit-text-stroke: 1.4px currentColor; paint-order: stroke fill; margin: 0; line-height: 1.3; font-size: clamp(3rem, 9vw, 4.8rem); line-height: 1.25; }
+article.narrow { margin-inline: auto; }
 
 .sr-only {
   position: absolute;
@@ -126,195 +73,289 @@ main { padding-block: 2.5rem 4rem; }
   white-space: nowrap;
 }
 
-.btn {
-  display: inline-block;
-  background: var(--accent);
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  inset-block-start: -3rem;
+  background: var(--deep);
   color: #fff;
-  padding: 0.65rem 1.4rem;
-  border-radius: 999px;
-  text-decoration: none;
-  font-weight: 700;
-  border: 2px solid var(--accent);
+  padding: 0.5rem 1rem;
+  z-index: 10;
 }
-.btn:hover { background: #5b4691; border-color: #5b4691; color: #fff; }
-.btn-ghost { background: transparent; border-color: #fff; color: #fff; }
-.btn-ghost:hover { background: #fff; color: var(--deep); border-color: #fff; }
-.btn[aria-disabled="true"] { background: #bbb; border-color: #bbb; cursor: not-allowed; }
+.skip-link:focus { inset-block-start: 1rem; }
 
-/* البطاقات */
-.grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-.card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 1.25rem 1.35rem;
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* شريط «تحت الإنشاء» */
+.construction-bar {
+  background: var(--deep);
+  color: #fff;
+  text-align: center;
+  font-size: 0.8rem;
+  padding-block: 0.3rem;
+}
+
+/* الهيدر: الاسم في الوسط، القائمة على جانب، واللغة على الجانب الآخر */
+.site-header { background: var(--card); border-block-end: var(--hair); }
+.site-header .container {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-areas: "nav logo lang";
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: 1rem;
+}
+.logo {
+  grid-area: logo;
+  color: var(--deep);
+  font-family: var(--font-logo);
+  font-weight: 400;
+  -webkit-text-stroke: 0.4px currentColor;
+  font-size: 2.4rem;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.logo:hover { color: var(--accent-ink); }
+.site-nav { grid-area: nav; display: flex; gap: 1.4rem; flex-wrap: nowrap; font-size: 0.92rem; }
+.site-nav a { white-space: nowrap; }
+.site-nav a { color: var(--ink); text-decoration: none; padding-block: 0.15rem; border-block-end: 1px solid transparent; }
+.site-nav a:hover,
+.site-nav a[aria-current="page"] { color: var(--deep); border-block-end-color: var(--deep); }
+.lang-switch {
+  grid-area: lang;
+  justify-self: end;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  text-decoration: none;
+  border-block-end: 1px solid var(--line);
+}
+.lang-switch:hover { color: var(--deep); border-block-end-color: var(--deep); }
+
+/* شريط الإفصاح: هادئ وصغير */
+.disclosure-bar {
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  text-align: center;
+  padding-block: 0.55rem;
+  border-block-end: var(--hair);
+}
+.disclosure-bar a { color: var(--ink-soft); }
+
+.disclosure-box {
+  background: var(--accent-soft);
+  border-inline-start: 2px solid var(--deep);
+  padding: 0.9rem 1.1rem;
+  font-size: 0.92rem;
+  margin-block: 1.5rem;
+}
+.disclosure-box p { margin: 0; }
+.disclosure-box p + p { margin-block-start: 0.4rem; }
+
+main { padding-block: 0 5rem; }
+main > .container:first-child:not(:has(> .hero)) { padding-block-start: 3rem; }
+
+/* البطل: يمتد بعرض الشاشة، فاتح، والاسم بالثلث في الوسط */
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  margin-inline: calc(50% - 50vw);
+  margin-block-end: 1rem;
+  min-block-size: clamp(260px, 42vh, 420px);
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  transition: box-shadow 0.15s, transform 0.15s;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: clamp(2.5rem, 6vw, 4rem) 1.5rem;
+  background: linear-gradient(180deg, var(--accent-soft) 0%, #faf8fd 70%, var(--bg) 100%);
+  border-block-end: var(--hair);
 }
-.card:hover { box-shadow: 0 6px 20px rgba(74, 56, 120, 0.12); transform: translateY(-2px); }
-.card h3 { margin: 0; font-size: 1.3rem; }
-.card h3 a { text-decoration: none; }
+.hero > .hero-inner,
+.hero > .hero-tagline { position: relative; z-index: 1; }
+.hero h1 {
+  color: var(--deep);
+  font-family: var(--font-logo);
+  font-weight: 400;
+  -webkit-text-stroke: 1px currentColor;
+  margin: 0;
+  font-size: clamp(3.2rem, 9vw, 5.6rem);
+  line-height: 1.5;
+  padding-block-end: 0.3em;
+}
+.hero-tagline { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+
+/* الأزرار: مستطيلة بخط رفيع */
+.btn {
+  display: inline-block;
+  background: transparent;
+  color: var(--deep);
+  padding: 0.6rem 1.4rem;
+  border: 1px solid var(--deep);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background 0.2s, color 0.2s;
+}
+.btn:hover { background: var(--deep); color: #fff; }
+.btn[aria-disabled="true"] { color: #9a94a3; border-color: #d4cfdb; border-style: dashed; cursor: not-allowed; }
+.btn[aria-disabled="true"]:hover { background: transparent; color: #9a94a3; }
+
+/* الشبكات والبطاقات: خطوط رفيعة بلا ظلال ولا زوايا مستديرة */
+.grid { display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+.card {
+  position: relative;
+  background: var(--card);
+  border: var(--hair);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: border-color 0.2s;
+}
+.card:hover { border-color: var(--deep); }
+.card h3 { margin: 0; font-size: 1.25rem; }
+.card h3 a { text-decoration: none; color: var(--ink); }
 .card h3 a::after { content: ""; position: absolute; inset: 0; }
-.card { position: relative; }
-.card p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+.card p { margin: 0; color: var(--ink-soft); font-size: 0.92rem; }
 .tag {
   align-self: flex-start;
-  background: var(--accent-soft);
-  color: var(--deep);
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding: 0.1rem 0.7rem;
-  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  border-block-end: 1px solid var(--line);
 }
 
-.cat-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.cat-grid { display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border-block-start: var(--hair); border-inline-start: var(--hair); }
 .cat {
   background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 1.1rem;
+  border-inline-end: var(--hair);
+  border-block-end: var(--hair);
+  padding: 1.6rem 1.2rem;
   text-decoration: none;
-  font-weight: 700;
   text-align: center;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  transition: background 0.2s;
 }
-.cat span { display: block; font-weight: 400; font-size: 0.85rem; color: var(--ink-soft); }
+a.cat:hover { background: var(--accent-soft); color: var(--deep); }
+.cat span { display: block; font-family: var(--font-body); font-size: 0.8rem; color: var(--ink-soft); margin-block-start: 0.2rem; }
 
 .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-.section-head h2 { margin-block-end: 1rem; }
+.section-head h2 { margin-block-end: 1.25rem; }
+.section-head > a { font-size: 0.85rem; color: var(--ink-soft); }
 
-/* صفحة المراجعة */
-.breadcrumbs { font-size: 0.9rem; color: var(--ink-soft); margin-block-end: 1rem; }
+/* شارات المنتجات */
+.badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  padding: 0 0.5rem;
+  border: 1px solid currentColor;
+  line-height: 1.7;
+}
+.badge-pick { color: var(--deep); }
+.badge-best { color: var(--accent-ink); background: var(--accent-soft); }
+
+/* صفحة المراجعة والمقارنة */
+.breadcrumbs { font-size: 0.82rem; color: var(--ink-soft); margin-block-end: 1.25rem; }
 .breadcrumbs a { color: var(--ink-soft); }
-.meta { color: var(--ink-soft); font-size: 0.9rem; margin-block-end: 1rem; }
+.meta { color: var(--ink-soft); font-size: 0.85rem; margin-block-end: 1rem; }
 
 .basis {
   display: inline-block;
-  font-size: 0.85rem;
-  font-weight: 700;
-  padding: 0.15rem 0.75rem;
-  border-radius: 999px;
-  background: #eef2f7;
+  font-size: 0.78rem;
+  padding: 0 0.6rem;
+  border: 1px solid #c9d3e0;
   color: #33465e;
 }
-.basis.personal { background: #e8f3ed; color: var(--good); }
+.basis.personal { border-color: #b9d6c6; color: var(--good); }
 
 .summary {
   background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 1.35rem;
-  margin-block: 1.5rem;
+  border: var(--hair);
+  padding: 1.75rem;
+  margin-block: 2rem;
 }
-.summary .verdict { font-size: 1.3rem; margin-block: 0 1rem; }
-.fit { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-.fit h3 { margin-block: 0 0.3rem; font-size: 1.15rem; }
+.summary .verdict { font-size: 1.35rem; line-height: 1.7; margin-block: 0 1.25rem; color: var(--deep); }
+.fit { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.fit h3 { margin-block: 0 0.3rem; font-size: 1.1rem; }
 .fit ul { margin: 0; padding-inline-start: 1.2rem; }
-.summary .buy { margin-block-start: 1.25rem; }
+.summary .buy { margin-block-start: 1.5rem; }
 
-.pros-cons { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-block: 1rem; }
-.pros-cons > div { border-radius: var(--radius); padding: 1rem 1.25rem; }
-.pros { background: #eef7f1; }
-.cons { background: #fbefef; }
+.pros-cons { display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-block: 1rem; border: var(--hair); }
+.pros-cons > div { padding: 1.25rem 1.5rem; background: var(--card); }
+.pros-cons > div + div { border-inline-start: var(--hair); }
 .pros h3 { color: var(--good); margin-block-start: 0; }
 .cons h3 { color: var(--bad); margin-block-start: 0; }
 .pros-cons ul { margin: 0; padding-inline-start: 1.2rem; }
 
-.buy-note { font-size: 0.85rem; color: var(--ink-soft); margin-block-start: 0.4rem; }
+.buy-note { font-size: 0.82rem; color: var(--ink-soft); margin-block-start: 0.5rem; }
 
 /* الجداول */
 .table-wrap { overflow-x: auto; margin-block: 1rem; }
-table { inline-size: 100%; border-collapse: collapse; background: var(--card); border-radius: var(--radius); overflow: hidden; }
-th, td { padding: 0.75rem 1rem; text-align: start; border-block-end: 1px solid var(--line); vertical-align: top; }
-thead th { background: var(--deep); color: #fff; }
-tbody th { background: #f4f0fa; font-weight: 700; inline-size: 26%; }
+table { inline-size: 100%; border-collapse: collapse; background: var(--card); }
+th, td { padding: 0.85rem 1rem; text-align: start; border-block-end: var(--hair); vertical-align: top; }
+thead th { color: var(--deep); font-weight: 700; border-block-end: 1px solid var(--deep); }
+tbody th { font-weight: 700; inline-size: 26%; color: var(--ink); }
 
-.choose { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-block: 1rem; }
-.choose > div { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; }
+.choose { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-block: 1rem; }
+.choose > div { background: var(--card); border: var(--hair); padding: 1.5rem; }
 .choose h3 { margin-block-start: 0; }
 
-/* الأسئلة الشائعة */
-.faq details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0.75rem 1rem; margin-block-end: 0.6rem; }
-.faq summary { font-weight: 700; cursor: pointer; }
-.faq details p { margin-block: 0.6rem 0; }
+/* الأسئلة الشائعة: قائمة بخطوط فاصلة */
+.faq { border-block-start: var(--hair); margin-block-start: 1rem; }
+.faq h2 { margin-block-start: 2rem; }
+.faq details { border-block-end: var(--hair); padding-block: 0.9rem; }
+.faq summary { cursor: pointer; font-weight: 700; }
+.faq details p { margin-block: 0.6rem 0; color: var(--ink-soft); }
 
 .prose p, .prose li { color: var(--ink); }
 .prose ul, .prose ol { padding-inline-start: 1.4rem; }
 .prose ol { list-style-type: arabic-indic; }
 
-/* الفوتر */
-.site-footer { background: #33285a; color: #ddd5ee; font-size: 0.92rem; padding-block: 2.5rem; }
-.site-footer a { color: #cdb8f5; }
-.site-footer .cols { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-.site-footer h2 { color: #fff; font-size: 1.2rem; margin-block: 0 0.5rem; }
+/* الفوتر: فاتح وهادئ */
+.site-footer { background: var(--card); border-block-start: var(--hair); color: var(--ink-soft); font-size: 0.88rem; padding-block: 3rem 2rem; }
+.site-footer a { color: var(--ink); text-decoration: none; }
+.site-footer a:hover { color: var(--deep); text-decoration: underline; }
+.site-footer .cols { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.site-footer h2 { color: var(--ink); font-size: 1.05rem; margin-block: 0 0.75rem; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; }
-.site-footer .fine { border-block-start: 1px solid #4a3d75; margin-block-start: 2rem; padding-block-start: 1rem; }
+.site-footer li + li { margin-block-start: 0.35rem; }
+.site-footer .fine { border-block-start: var(--hair); margin-block-start: 2.5rem; padding-block-start: 1.25rem; font-size: 0.8rem; }
 
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-
-/* الجوال: إبقاء القائمة العلوية في سطر واحد */
-@media (max-width: 520px) {
-  .site-header .container { padding-block: 0.7rem; row-gap: 0.4rem; }
-  .site-nav { gap: 0.7rem; font-size: 0.88rem; }
-  /* الجوال: زر اللغة بجانب الاسم، والقائمة في سطر تحتهما */
-  .site-header .logo { order: 0; }
-  .site-header .lang-switch { order: 1; margin-inline-start: auto; padding: 0 0.6rem; font-size: 0.88rem; }
-  .site-header .site-nav { order: 2; inline-size: 100%; margin-inline-start: 0; }
-}
-
-/* خط الثلث لاسم الموقع (Arabeyes ae_Tholoth، رخصة GPL-2، انظر public/fonts/README.txt) */
-@font-face {
-  font-family: "AE Tholoth";
-  src: url("/fonts/ae_Tholoth.ttf") format("truetype");
-  font-display: swap;
-}
-
-/* شارات المنتجات */
-.badge {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 0.1rem 0.6rem;
-  border-radius: 999px;
-}
-.badge-pick { background: var(--deep); color: #e6dcff; }
-.badge-best { background: var(--accent-soft); color: var(--accent-ink); border: 1px solid var(--accent); }
-
-/* شريط «تحت الإنشاء» */
-.construction-bar {
-  background: var(--accent);
-  color: #fff;
-  text-align: center;
-  font-weight: 700;
-  font-size: 0.95rem;
-  padding-block: 0.35rem;
-  letter-spacing: 0.02em;
-}
-
-/* زر تبديل اللغة */
-.site-nav { margin-inline-start: auto; }
-.lang-switch {
-  color: #ece6fa;
-  text-decoration: none;
-  border: 1px solid #8a76bf;
-  border-radius: 999px;
-  padding: 0 0.8rem;
-}
-.lang-switch:hover { color: #fff; border-color: var(--accent); }
-
-/* الإنجليزية: الشعار بخط Amiri بدل الخط الخطّي العربي */
+/* الإنجليزية: الشعار بخط Amiri، وتباعد أحرف خفيف للعناوين الصغيرة */
 html[lang="en"] { --font-logo: "Amiri", "Times New Roman", serif; }
-html[lang="en"] .logo { font-size: 1.7rem; font-weight: 700; -webkit-text-stroke: 0; }
-html[lang="en"] .hero h1 { font-weight: 700; -webkit-text-stroke: 0; }
+html[lang="en"] .logo { font-size: 1.75rem; -webkit-text-stroke: 0; letter-spacing: 0.04em; }
+html[lang="en"] .hero h1 { -webkit-text-stroke: 0; padding-block-end: 0; line-height: 1.2; letter-spacing: 0.02em; }
+html[lang="en"] .hero-tagline,
+html[lang="en"] .site-nav,
+html[lang="en"] .construction-bar,
+html[lang="en"] .badge,
+html[lang="en"] .btn { letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.78rem; }
+html[lang="en"] .site-nav { font-size: 0.76rem; gap: 1.15rem; }
+/* أسماء العلامات اللاتينية */
+.brand { letter-spacing: 0.08em; text-transform: uppercase; }
 
-/* الثلث: ذيل الحروف (مثل ر) ينزل كثيراً، فنفسح المجال تحت الاسم */
-html[lang="ar"] .hero h1 { line-height: 1.5; padding-block-end: 0.35em; }
+/* الجوال */
+@media (max-width: 1000px) {
+  .site-header .container {
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-areas: ". logo lang" "nav nav nav";
+  }
+  .site-nav { justify-content: center; }
+}
 
-/* الأغصان المتحركة خلف اسم الموقع: النص فوقها */
-.hero { position: relative; overflow: hidden; isolation: isolate; padding-block: clamp(1.75rem, 4vw, 2.5rem); }
-.hero > .hero-inner,
-.hero > .hero-tagline { position: relative; z-index: 1; }
-@media (max-width: 520px) {
+@media (max-width: 720px) {
+  .site-header .container {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "logo lang" "nav nav";
+    row-gap: 0.4rem;
+    padding-block: 0.75rem;
+  }
+  .logo { font-size: 2rem; }
+  .site-nav { gap: 0.3rem 1rem; font-size: 0.85rem; flex-wrap: wrap; justify-content: flex-start; }
+  html[lang="en"] .site-nav { justify-content: center; gap: 0.2rem 1rem; }
+  .site-nav a { white-space: nowrap; }
   .hero > .hero-tagline { padding-inline: 2.4rem; }
+  .hero { min-block-size: 0; padding-block: 2.5rem 4.5rem; }
+  .cat { padding: 1.2rem 1rem; }
 }

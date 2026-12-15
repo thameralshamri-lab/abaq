@@ -27,13 +27,13 @@ const buds = Array.from({ length: 11 }, (_, i) => {
   <svg width="0" height="0" style="position:absolute" focusable="false">
     <defs>
       <linearGradient id="lav-bud" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#e9dfff" />
-        <stop offset="1" stop-color="#b39ddb" />
+        <stop offset="0" stop-color="#c9b6ef" />
+        <stop offset="1" stop-color="#7f63bb" />
       </linearGradient>
       <symbol id="lav-sprig" viewBox="0 0 40 160">
-        <path d="M20 158 C 19.5 120, 19 80, 20.5 6" stroke="#9fbf8f" stroke-width="1.8" fill="none" stroke-linecap="round" />
-        <path d="M19.8 128 C 13 121, 8 121, 3 124 C 8 129, 14 130, 19.8 128Z" fill="#9fbf8f" opacity="0.9" />
-        <path d="M20 112 C 27 105, 32 105, 37 108 C 32 113, 26 114, 20 112Z" fill="#9fbf8f" opacity="0.9" />
+        <path d="M20 158 C 19.5 120, 19 80, 20.5 6" stroke="#8faf7f" stroke-width="1.8" fill="none" stroke-linecap="round" />
+        <path d="M19.8 128 C 13 121, 8 121, 3 124 C 8 129, 14 130, 19.8 128Z" fill="#8faf7f" opacity="0.9" />
+        <path d="M20 112 C 27 105, 32 105, 37 108 C 32 113, 26 114, 20 112Z" fill="#8faf7f" opacity="0.9" />
         <g fill="url(#lav-bud)">
           <ellipse cx="20.5" cy="5" rx="2.4" ry="3.8" />
           {buds.map((b) => <ellipse cx={b.cx} cy={b.cy} rx={b.rx} ry={b.ry} transform={`rotate(${b.rot} ${b.cx} ${b.cy})`} />)}
