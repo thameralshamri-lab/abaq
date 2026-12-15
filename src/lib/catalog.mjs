@@ -74,15 +74,15 @@ export function parseCsv(text) {
  * يحوّل نص CSV إلى قائمة منتجات صالحة.
  * يعيد { products, warnings, missingHeaders }. الصفوف غير الصالحة تُتجاهل مع تحذير، ولا يتوقف البناء بسببها.
  */
-export function parseProducts(text) {
+export function parseProducts(text, { required = ["اسم المنتج", "القسم"] } = {}) {
   const rows = parseCsv(text);
   const warnings = [];
-  if (rows.length === 0) return { products: [], warnings: ["الجدول فارغ"], missingHeaders: ["اسم المنتج", "القسم"] };
+  if (rows.length === 0) return { products: [], warnings: ["الجدول فارغ"], missingHeaders: required };
 
   const headerIndex = new Map(rows[0].map((h, i) => [normalizeHeader(h), i]));
   const col = {};
   for (const { header, field } of COLUMNS) col[field] = headerIndex.get(normalizeHeader(header));
-  const missingHeaders = ["اسم المنتج", "القسم"].filter((h) => headerIndex.get(normalizeHeader(h)) === undefined);
+  const missingHeaders = required.filter((h) => headerIndex.get(normalizeHeader(h)) === undefined);
   if (missingHeaders.length) return { products: [], warnings: [], missingHeaders };
 
   const categoryNames = new Set(CATEGORIES.map((c) => c.name));
